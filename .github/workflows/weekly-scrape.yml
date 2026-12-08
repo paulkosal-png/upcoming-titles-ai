@@ -1,0 +1,54 @@
+name: Weekly TMDB scrape + retrain
+
+# Needs a repository secret named TMDB_API_KEY:
+#   GitHub repo -> Settings -> Secrets and variables -> Actions -> New repository secret
+on:
+  schedule:
+    - cron: "0 15 * * 1"   # Mondays 15:00 UTC (8 AM Pacific in summer, 7 AM in winter)
+  workflow_dispatch:        # "Run workflow" button for manual runs
+
+jobs:
+  scrape-and-train:
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_TRACKING_URI: sqlite:///mlflow.db
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Check the TMDB token works
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python -m src.scraper.tmdb_upcoming_credits --check
+
+      - name: Scrape the next 6 months
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          mkdir -p data/raw
+          START=$(date -u +%F)
+          END=$(date -u -d "+6 months" +%F)
+          python -m src.scraper.tmdb_upcoming_credits --start-date "$START" --end-date "$END" \
+            --max-pages 10 --output "data/raw/upcoming_${START}.csv"
+
+      - name: Features + train
+        run: |
+          python -m src.features.build_features --input-dir data/raw
+          python -m src.models.train
+
+      # Data stays a private workflow artifact (kept 30 days) rather than being
+      # committed: TMDB's terms don't allow redistributing their data publicly.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weekly-${{ github.run_number }}
+          retention-days: 30
+          path: |
+            data/raw/
+            data/processed/
+            reports/

@@ -1,0 +1,35 @@
+# Reproducible pipeline: `dvc repro` re-runs only the stages whose inputs changed.
+# To run on the committed sample instead of your full exports, change
+# input_dir below to data/sample.
+vars:
+  - input_dir: data/raw
+
+stages:
+  features:
+    cmd: python -m src.features.build_features --input-dir ${input_dir} --output data/processed/title_features.csv
+    deps:
+      - src/features/build_features.py
+      - ${input_dir}
+    outs:
+      - data/processed/title_features.csv
+
+  train:
+    cmd: python -m src.models.train --features data/processed/title_features.csv
+    deps:
+      - src/models/train.py
+      - src/models/labels.py
+      - data/processed/title_features.csv
+    params:
+      - train
+    outs:
+      - models/model.pkl
+      - data/processed/predictions.csv
+    metrics:
+      - reports/metrics.json:
+          cache: false
+    plots:
+      - reports/feature_importance.csv:
+          cache: false
+          x: importance
+          y: feature
+          template: bar_horizontal

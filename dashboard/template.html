@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upcoming Titles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --font-anthropic-sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-anthropic-serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --color-bg: #f5f6f8; --color-panel: #ffffff; --color-fg: #16181d; --color-fg-muted: #5d6370;
+    --color-border-line: #e1e4ea; --color-ok: #1f7a4d; --color-warn: #a35a00; --color-bad: #c2362f;
+    --uc-accent-base: #2f5fd0;
+    --cds-chart-muted: #c3c9d4; --cds-chart-grid: #eceef2; --cds-chart-axis: #b9bfca; --cds-chart-reference: #7a8190;
+    --cds-surface-popover: #ffffff; --cds-border: #d8dce3; --cds-text-secondary: #5d6370;
+    --cds-shadow-popover: 0 6px 20px rgba(20, 24, 33, .12);
+    --cds-font-size-caption: 12.5px; --cds-font-size-body: 15px; --cds-font-size-heading: 17px; --cds-font-size-title: 30px;
+    --cds-font-weight-medium: 500;
+    --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 16px; --cds-gap-lg: 24px; --cds-gap-xl: 32px;
+    --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 14px; --cds-pad-lg: 20px;
+    --cds-radius: 10px; --cds-dur-slow: 300ms;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #111318; --color-panel: #1a1d24; --color-fg: #eceef2; --color-fg-muted: #9aa1ad;
+      --color-border-line: #2b2f38; --color-ok: #4cc28a; --color-warn: #e6a23c; --color-bad: #f0716a;
+      --uc-accent-base: #7aa2ff;
+      --cds-chart-muted: #444b58; --cds-chart-grid: #252932; --cds-chart-axis: #4a505c; --cds-chart-reference: #8b93a1;
+      --cds-surface-popover: #22262e; --cds-border: #353a45; --cds-text-secondary: #9aa1ad;
+      --cds-shadow-popover: 0 6px 20px rgba(0, 0, 0, .45);
+      color-scheme: dark;
+    }
+  }
+  html, body { margin: 0; }
+  body { background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: 14px; line-height: 1.45; }
+  .wrap { max-width: 1400px; margin-inline: auto; padding-block: 32px 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .dash-skeleton { color: transparent !important; background: var(--color-border-line); border-radius: 6px; }
+  .uc-chart.dash-skeleton, .uc-roles.dash-skeleton { background: none; }
+  .foot { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--color-border-line); color: var(--color-fg-muted); font-size: 12px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  .foot a { color: inherit; }
+</style>
+<!-- D3 v7.8.5 (ISC licence, https://d3js.org) loaded from a CDN to keep the repo small. -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+<!-- Data is injected here by scripts/build_dashboard.py. Do not edit index.html by hand; edit template.html. -->
+<script type="application/json" id="uc-data">__UC_DATA__</script>
+<script>
+// Stand-in for the Claude dashboard runtime: computes each calculation once from the embedded files.
+window.dash = (() => {
+  const raw = JSON.parse(document.getElementById('uc-data').textContent);
+  const calcs = [];
+  // build_dashboard.py puts every credit row in `upcoming_releases` (current CSV layout) and leaves the
+  // other historic inputs empty. `predictions` holds the model's P(big production) per title -- see WEEKEND_PLAN.md.
+  const results = { credits: raw.credits || [], releases: raw.releases || [], upcoming_releases: raw.upcoming_releases || [], releases_nov_jun: raw.releases_nov_jun || [], releases_2027_quarterly: raw.releases_2027_quarterly || [], predictions: raw.predictions || [] };
+  let computed = false;
+  const listeners = [];
+  const compute = () => {
+    if (computed) return;
+    computed = true;
+    for (const [id, o] of calcs) results[id] = o.fn(...o.inputs.map((i) => results[i] || []));
+  };
+  const accent = getComputedStyle(document.documentElement).getPropertyValue('--uc-accent-base').trim() || '#2f5fd0';
+  let t;
+  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => listeners.forEach((fn) => fn()), 120); });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => location.reload());
+  return {
+    colors: [accent, '#d9822b', '#2a9d8f', '#c2477a', '#7a5cc7', '#4f9d3a', '#b8860b', '#3c8dbc'],
+    calc: (id, o) => calcs.push([id, o]),
+    data: (id) => { compute(); return id in results ? { status: 'ok', data: results[id] } : { status: 'missing', data: [] }; },
+    onData: (fn) => { listeners.push(fn); fn(); },
+  };
+})();
+</script>
+</head>
+<body>
+<main class="wrap">
+<style>
+  .uc { font-family: var(--font-anthropic-sans); display: grid; gap: var(--cds-gap-xl); }
+  .uc-head { display: grid; gap: var(--cds-gap-xs); }
+  .uc-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .uc-take { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); max-width: 72ch; }
+  .uc .uc-take b { font-weight: 500; color: var(--color-fg); }
+  .uc-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: var(--cds-gap-md); }
+  .uc-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); display: grid; gap: var(--cds-gap-xs); align-content: start; }
+  .uc-tile-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .uc-tile-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.1; font-variant-numeric: tabular-nums; min-height: 1.1em; }
+  .uc-tile-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .uc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--cds-gap-md); }
+  .uc-grid-main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--cds-gap-md); align-items: start; }
+  @media (max-width: 900px) { .uc-grid-main { grid-template-columns: minmax(0, 1fr); } }
+  .uc-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-md); min-width: 0; align-content: start; }
+  .uc-card-wide { grid-column: 1 / -1; }
+  @media (min-width: 1100px) { .uc-card-span2 { grid-column: span 2; } }
+  .uc-card-head { display: grid; gap: 2px; }
+  .uc-card-title { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+  .uc-card-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+  .uc-chart { position: relative; min-height: 220px; }
+  .uc-card-headrow { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); justify-content: space-between; align-items: start; }
+  .uc-card-headrow .uc-card-head { flex: 1 1 18rem; min-width: 0; }
+  .uc-select { font: inherit; font-size: var(--cds-font-size-caption); padding: 5px 8px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); cursor: pointer; }
+  .uc-select:focus-visible { outline: 2px solid var(--uc-accent); outline-offset: 1px; }
+  .uc-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); max-width: 16rem; z-index: 2; }
+  .uc-tip-date { color: var(--cds-text-secondary); }
+  .uc-rank { display: grid; gap: var(--cds-gap-sm); min-height: 220px; align-content: start; }
+  .uc-rank .uc-role { grid-template-columns: minmax(0, 13rem) minmax(4rem, 1fr) 4.5rem; }
+  .uc-rank .uc-role { cursor: pointer; border-radius: 6px; padding: 2px 4px; margin: -2px -4px; }
+  .uc-rank .uc-role:hover { background: var(--color-bg); }
+  .uc-rank .uc-role.is-picked { background: var(--color-bg); box-shadow: inset 0 0 0 1px var(--uc-accent); }
+  .uc-rank .uc-role:focus-visible { outline: 2px solid var(--uc-accent); outline-offset: 1px; }
+  .uc-rank .uc-role > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .uc-rank-more { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 4px 0 0; }
+  .uc-roles { display: grid; gap: var(--cds-gap-sm); min-height: 220px; align-content: start; }
+  .uc-role { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr) 3rem; align-items: center; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); }
+  .uc-role-bar { height: 12px; border-radius: 6px; background: var(--cds-chart-muted); }
+  .uc-role-bar.is-lead { background: var(--uc-accent); }
+  .uc-role-n { text-align: right; font-variant-numeric: tabular-nums; color: var(--color-fg-muted); }
+  .uc-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
+  .uc-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
+  .uc-seg button { font: inherit; font-size: var(--cds-font-size-caption); background: transparent; color: var(--color-fg-muted); border: 0; padding: 6px 12px; cursor: pointer; }
+  .uc-seg button + button { border-left: 1px solid var(--color-border-line); }
+  .uc-seg button[aria-pressed="true"] { background: var(--color-bg); color: var(--color-fg); font-weight: 500; }
+  .uc-search { font: inherit; font-size: var(--cds-font-size-caption); padding: 6px 10px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); flex: 1 1 12rem; min-width: 0; }
+  .uc-chip { font: inherit; font-size: var(--cds-font-size-caption); border: 1px solid var(--uc-accent); color: var(--uc-accent); background: transparent; border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+  .uc-count { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+  .uc-tablebox { max-height: 34rem; overflow: auto; border-top: 1px solid var(--color-border-line); }
+  .uc-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .uc-table th { position: sticky; top: 0; background: var(--color-panel); text-align: left; font-weight: 500; color: var(--color-fg-muted); padding: 8px 8px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; z-index: 1; }
+  .uc-table th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .uc-table th[aria-sort="ascending"] button::after { content: " ↑"; }
+  .uc-table th[aria-sort="descending"] button::after { content: " ↓"; }
+  .uc-table td { padding: 7px 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .uc-table .num { text-align: right; }
+  .uc-films tbody tr { cursor: pointer; }
+  .uc-films tbody tr:hover td { background: var(--color-bg); }
+  .uc-films tbody tr.is-picked td { background: var(--color-bg); }
+  .uc-films tbody tr.is-picked td:first-child { box-shadow: inset 3px 0 0 var(--uc-accent); }
+  .uc-films td.t { font-weight: 500; }
+  .uc a.uc-link { color: inherit; text-decoration: underline; text-decoration-color: var(--color-border-line); text-underline-offset: 2px; }
+  .uc a.uc-link:hover { color: var(--uc-accent); text-decoration-color: currentColor; }
+  .uc a.uc-ext { font-size: 11px; color: var(--color-fg-muted); text-decoration: none; border: 1px solid var(--color-border-line); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+  .uc a.uc-ext:hover { color: var(--uc-accent); border-color: currentColor; }
+  .uc-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; border: 1px solid var(--color-border-line); white-space: nowrap; }
+  .uc-pill.up { color: var(--color-ok); border-color: currentColor; }
+  .uc-pill.soon { color: var(--color-warn); border-color: currentColor; }
+  .uc-pill.out, .uc-pill.tbd { color: var(--color-fg-muted); }
+  .uc-pill.tbd { border-style: dashed; }
+  @media (max-width: 640px) { .uc-films .hide-narrow { display: none; } }
+  .uc-crew-meta { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+  .uc-crew-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-heading); margin: 0; }
+  .uc-crew-links { display: flex; gap: var(--cds-gap-sm); flex-wrap: wrap; }
+  .uc-fail { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); min-height: inherit; }
+  .uc-fail::before { content: ""; width: .375rem; height: .375rem; border-radius: 50%; background: var(--color-bad); }
+  [data-dash-source-state=empty] { color: transparent; }
+  [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+  .uc-seg button:focus-visible, .uc-table th button:focus-visible, .uc-search:focus-visible, .uc-films tbody tr:focus-visible, .uc a:focus-visible { outline: 2px solid var(--uc-accent); outline-offset: 1px; }
+</style>
+
+<div class="uc" id="overview">
+  <header class="uc-head">
+    <h1 class="uc-title">Upcoming Titles</h1>
+    <p class="uc-take" id="takeaway"><span class="dash-skeleton">—</span></p>
+  </header>
+
+  <section class="uc-tiles" id="tiles" aria-label="Headline figures">
+    <div class="uc-tile"><span class="uc-tile-label">Titles</span><span class="uc-tile-value dash-skeleton" data-source="summary" data-field="titles" data-row="0">—</span><span class="uc-tile-note"><span data-source="summary" data-field="movies" data-row="0">—</span> films · <span data-source="summary" data-field="series" data-row="0">—</span> series</span></div>
+    <div class="uc-tile"><span class="uc-tile-label">Still to release</span><span class="uc-tile-value dash-skeleton" data-source="summary" data-field="upcoming" data-row="0">—</span><span class="uc-tile-note">Dated today or later</span></div>
+    <div class="uc-tile"><span class="uc-tile-label">Next 30 days</span><span class="uc-tile-value dash-skeleton" data-source="summary" data-field="next30" data-row="0">—</span><span class="uc-tile-note">Releasing in the coming month</span></div>
+    <div class="uc-tile"><span class="uc-tile-label">No date yet</span><span class="uc-tile-value dash-skeleton" data-source="summary" data-field="undated" data-row="0">—</span><span class="uc-tile-note">TMDB lists no release date</span></div>
+    <div class="uc-tile"><span class="uc-tile-label">People</span><span class="uc-tile-value dash-skeleton" data-source="summary" data-field="people" data-row="0">—</span><span class="uc-tile-note">Distinct names</span></div>
+    <div class="uc-tile"><span class="uc-tile-label">Credits</span><span class="uc-tile-value dash-skeleton" data-source="summary" data-field="credits" data-row="0">—</span><span class="uc-tile-note">Person-role pairs</span></div>
+  </section>
+
+  <section class="uc-grid" id="patterns">
+    <div class="uc-card uc-card-wide" id="release-calendar">
+      <div class="uc-card-headrow">
+        <div class="uc-card-head">
+          <h2 class="uc-card-title" id="release-title">Releases per week</h2>
+          <p class="uc-card-note" id="release-note">Dated films and series. The dashed line is today; undated titles aren't shown.</p>
+        </div>
+        <label class="uc-card-note" for="release-period">View by
+          <select class="uc-select" id="release-period">
+            <option value="week">Week</option>
+            <option value="month">Month</option>
+            <option value="quarter">Quarter</option>
+            <option value="year">Year</option>
+          </select>
+        </label>
+      </div>
+      <div class="uc-chart" id="release-chart" data-source="release_counts"></div>
+    </div>
+    <div class="uc-card" id="crew-size">
+      <div class="uc-card-head">
+        <h2 class="uc-card-title">Crew size</h2>
+        <p class="uc-card-note">Titles by number of key credits listed on TMDB, a rough stand-in for production size. Click a bar to filter the Films and series table to those titles.</p>
+      </div>
+      <div class="uc-chart" id="crew-chart" data-source="crew_size"></div>
+    </div>
+    <div class="uc-card uc-card-span2" id="repeat-names">
+      <div class="uc-card-head">
+        <h2 class="uc-card-title">Names on more than one title</h2>
+        <p class="uc-card-note">Click a column heading to sort. Click a name to find them on TMDB, or use the IMDb button. Click a title to find it on IMDb.</p>
+      </div>
+      <div class="uc-controls">
+        <input class="uc-search" id="repeat-search" type="search" placeholder="Search names, roles or titles" aria-label="Search names, roles or titles">
+        <span class="uc-count" id="repeat-count"></span>
+      </div>
+      <div class="uc-tablebox" style="max-height: 20rem;">
+        <table class="uc-table" id="repeat-table" data-source="repeat_people" data-row-key="person_name">
+          <thead><tr>
+            <th data-field="person_name" data-k="person_name"><button type="button">Name</button></th>
+            <th data-field="titles_count" data-k="titles_count" class="num"><button type="button">Titles</button></th>
+            <th data-field="roles" data-k="roles"><button type="button">Roles</button></th>
+            <th data-field="titles">Credited on</th>
+            <th>IMDb</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="uc-grid" id="companies">
+    <div class="uc-card" id="studios">
+      <div class="uc-card-head">
+        <h2 class="uc-card-title">Studios</h2>
+        <p class="uc-card-note" id="studios-note">Titles per studio, top 12 with two or more titles. Percent is the share of titles that list a studio. Click a studio to filter the table.</p>
+      </div>
+      <div class="uc-rank" id="studios-chart" data-source="studio_rank"></div>
+    </div>
+    <div class="uc-card" id="networks">
+      <div class="uc-card-head">
+        <h2 class="uc-card-title">Networks</h2>
+        <p class="uc-card-note" id="networks-note">Series per network, top 12 with two or more series. Percent is the share of series that list a network. Click a network to filter the table.</p>
+      </div>
+      <div class="uc-rank" id="networks-chart" data-source="network_rank"></div>
+    </div>
+  </section>
+
+  <section class="uc-grid-main" id="titles-section">
+    <div class="uc-card" id="title-list">
+      <div class="uc-card-head">
+        <h2 class="uc-card-title">Films and series</h2>
+        <p class="uc-card-note">Titles released more than two weeks ago are hidden. Executive producers shows the first two TMDB lists; studios and networks come from the three newest exports only. Title opens its TMDB page; names search TMDB. Click a row for the full credit list.</p>
+      </div>
+      <div class="uc-controls">
+        <div class="uc-seg" role="group" aria-label="Release status" id="status-seg">
+          <button type="button" data-v="Upcoming" aria-pressed="true">Upcoming</button>
+          <button type="button" data-v="No date" aria-pressed="false">No date</button>
+          <button type="button" data-v="Released" aria-pressed="false">Released</button>
+          <button type="button" data-v="" aria-pressed="false">All</button>
+        </div>
+        <div class="uc-seg" role="group" aria-label="Type" id="type-seg">
+          <button type="button" data-v="" aria-pressed="true">Films &amp; series</button>
+          <button type="button" data-v="movie" aria-pressed="false">Films</button>
+          <button type="button" data-v="tv" aria-pressed="false">Series</button>
+        </div>
+        <input class="uc-search" id="title-search" type="search" placeholder="Search titles or names" aria-label="Search titles or names">
+        <button type="button" class="uc-chip" id="crew-chip" hidden></button>
+        <button type="button" class="uc-chip" id="studio-chip" hidden></button>
+        <button type="button" class="uc-chip" id="network-chip" hidden></button>
+        <button type="button" class="uc-chip" id="release-chip" hidden></button>
+        <span class="uc-count" id="title-count"></span>
+      </div>
+      <div class="uc-tablebox">
+        <table class="uc-table uc-films" id="titles-table" data-source="titles" data-row-key="key">
+          <thead><tr>
+            <th data-field="title" data-k="title"><button type="button">Title</button></th>
+            <th data-field="release_date" data-k="release_date"><button type="button">Release</button></th>
+            <th data-field="status" data-k="status"><button type="button">Status</button></th>
+            <th data-field="director" data-k="director"><button type="button">Director</button></th>
+            <th data-field="exec_producers" data-k="exec_producers" class="hide-narrow"><button type="button">Executive producers</button></th>
+            <th data-field="studios" data-k="studios" class="hide-narrow"><button type="button">Studios</button></th>
+            <th data-field="networks" data-k="networks" class="hide-narrow"><button type="button">Networks</button></th>
+            <th data-field="credits" data-k="credits" class="num"><button type="button">Credits</button></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="uc-card" id="crew">
+      <div class="uc-card-head">
+        <p class="uc-crew-meta">Full credit list</p>
+        <h2 class="uc-crew-title" id="crew-title">—</h2>
+        <p class="uc-crew-meta" id="crew-meta"></p>
+        <div class="uc-crew-links" id="crew-links"></div>
+      </div>
+      <div class="uc-tablebox" style="max-height: 30rem;">
+        <table class="uc-table uc-crew" id="crew-table" data-source="all_credits" data-row-key="media_type,tmdb_id,person_name,role">
+          <thead><tr>
+            <th data-field="person_name">Name</th>
+            <th data-field="role">Role</th>
+            <th>IMDb</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+dash.calc('all_credits', {
+  inputs: ['credits', 'releases', 'upcoming_releases', 'releases_nov_jun', 'releases_2027_quarterly'],
+  title: 'All credits combined',
+  description: 'All five TMDB exports as one list (the last three with studios and networks), leaving out titles released more than 14 days before today (undated titles stay). The first file is all films (its movie_id is the TMDB id); exact duplicate rows are dropped.',
+  fn: (credits, releases, upcoming_releases, releases_nov_jun, releases_2027_quarterly) => {
+    const cutoff = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
+    const rows = [
+      ...credits.map((r) => ({ media_type: 'movie', tmdb_id: String(r.movie_id), title: r.title, release_date: r.release_date || '', studios: '', networks: '', person_name: r.person_name, role: r.role, department: r.department })),
+      ...[...releases, ...upcoming_releases, ...releases_nov_jun, ...releases_2027_quarterly].map((r) => ({ media_type: r.media_type, tmdb_id: String(r.tmdb_id), title: r.title, release_date: r.release_date || '', studios: r.studios || '', networks: r.networks || '', person_name: r.person_name, role: r.role, department: r.department })),
+    ];
+    const seen = new Set();
+    return rows.filter((r) => {
+      if (r.release_date && r.release_date < cutoff) return false;
+      const k = [r.media_type, r.tmdb_id, r.person_name, r.role].join('|');
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+  },
+});
+
+dash.calc('titles', {
+  inputs: ['all_credits'],
+  title: 'Titles with key crew',
+  description: 'One row per film or series: release date, status as of today (Upcoming, Released, or No date), its director, the first two executive producers in TMDB order, its studios and networks, and its credit count.',
+  fn: (all_credits) => {
+    const today = new Date().toISOString().slice(0, 10);
+    const byTitle = new Map();
+    for (const r of all_credits) {
+      const key = r.media_type + '-' + r.tmdb_id;
+      if (!byTitle.has(key)) byTitle.set(key, []);
+      byTitle.get(key).push(r);
+    }
+    return [...byTitle].map(([key, rows]) => {
+      const names = (role) => [...new Set(rows.filter((r) => r.role === role).map((r) => r.person_name))].join(', ');
+      const date = (rows.find((r) => r.release_date) || rows[0]).release_date;
+      return {
+        key,
+        media_type: rows[0].media_type,
+        tmdb_id: rows[0].tmdb_id,
+        title: rows[0].title,
+        release_date: date,
+        status: !date ? 'No date' : date >= today ? 'Upcoming' : 'Released',
+        director: names('Director'),
+        exec_producers: [...new Set(rows.filter((r) => r.role === 'Executive Producer').map((r) => r.person_name))].slice(0, 2).join(', '),
+        studios: (rows.find((r) => r.studios) || {}).studios || '',
+        networks: (rows.find((r) => r.networks) || {}).networks || '',
+        credits: rows.length,
+      };
+    }).sort((a, b) => ((a.release_date || '9999') < (b.release_date || '9999') ? -1 : (a.release_date || '9999') > (b.release_date || '9999') ? 1 : 0));
+  },
+});
+
+dash.calc('summary', {
+  inputs: ['titles', 'all_credits'],
+  title: 'Headline counts',
+  description: 'Titles, films, series, credits and distinct people; titles still to release, releasing within 30 days of today, with no date, and released before 2025.',
+  fn: (titles, all_credits) => {
+    const today = new Date().toISOString().slice(0, 10);
+    const in30 = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+    const upcoming = titles.filter((t) => t.status === 'Upcoming');
+    return [{
+      titles: titles.length,
+      movies: titles.filter((t) => t.media_type === 'movie').length,
+      series: titles.filter((t) => t.media_type === 'tv').length,
+      credits: all_credits.length,
+      people: new Set(all_credits.map((r) => r.person_name)).size,
+      upcoming: upcoming.length,
+      next30: upcoming.filter((t) => t.release_date <= in30).length,
+      undated: titles.filter((t) => t.status === 'No date').length,
+      catalog: titles.filter((t) => t.release_date && t.release_date < '2025-01-01').length,
+      next_title: upcoming.length ? upcoming[0].title : '',
+      next_date: upcoming.length ? upcoming[0].release_date : '',
+    }];
+  },
+});
+
+dash.calc('crew_size', {
+  inputs: ['titles'],
+  title: 'Titles by crew size',
+  description: 'Titles on the dashboard grouped by how many key credits (director, producers, cinematographer, editor, creator) TMDB lists for them.',
+  fn: (titles) => {
+    const bins = [
+      { bin: '1', min: 1, max: 1 },
+      { bin: '2–5', min: 2, max: 5 },
+      { bin: '6–10', min: 6, max: 10 },
+      { bin: '11–20', min: 11, max: 20 },
+      { bin: '21+', min: 21, max: 9999 },
+    ];
+    return bins.map((b) => {
+      const inBin = titles.filter((t) => t.credits >= b.min && t.credits <= b.max);
+      return { ...b, titles: inBin.length, share: titles.length ? inBin.length / titles.length : 0, upcoming: inBin.filter((t) => t.status === 'Upcoming').length };
+    });
+  },
+});
+
+dash.calc('repeat_people', {
+  inputs: ['all_credits'],
+  title: 'Names on 2+ titles',
+  description: 'People credited on two or more films or series, with how many, which, and the roles they hold across them.',
+  fn: (all_credits) => {
+    const m = new Map();
+    for (const r of all_credits) {
+      const p = m.get(r.person_name) || { person_name: r.person_name, keys: new Set(), titles: new Set(), roles: new Set() };
+      p.keys.add(r.media_type + '-' + r.tmdb_id);
+      p.titles.add(r.title);
+      p.roles.add(r.role);
+      m.set(r.person_name, p);
+    }
+    return [...m.values()].filter((p) => p.keys.size > 1)
+      .map((p) => ({ person_name: p.person_name, titles_count: p.keys.size, roles: [...p.roles].sort().join(', '), titles: [...p.titles].join('; ') }))
+      .sort((a, b) => b.titles_count - a.titles_count || a.person_name.localeCompare(b.person_name));
+  },
+});
+
+dash.calc('studio_rank', {
+  inputs: ['titles'],
+  title: 'Top studios',
+  description: 'Titles per studio, top 12 among studios on two or more titles; share is out of all titles that list any studio.',
+  fn: (titles) => {
+    const listed = titles.filter((t) => t.studios);
+    const counts = new Map();
+    for (const t of listed) {
+      for (const name of new Set(t.studios.split('; ').map((x) => x.trim()).filter(Boolean))) counts.set(name, (counts.get(name) || 0) + 1);
+    }
+    return [...counts]
+      .filter(([, n]) => n >= 2)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 12)
+      .map(([name, n]) => ({ name, titles: n, share: n / listed.length, listed_titles: listed.length, companies: counts.size }));
+  },
+});
+
+dash.calc('network_rank', {
+  inputs: ['titles'],
+  title: 'Top networks',
+  description: 'Series per network, top 12 among networks on two or more titles; share is out of all titles that list any network.',
+  fn: (titles) => {
+    const listed = titles.filter((t) => t.networks);
+    const counts = new Map();
+    for (const t of listed) {
+      for (const name of new Set(t.networks.split('; ').map((x) => x.trim()).filter(Boolean))) counts.set(name, (counts.get(name) || 0) + 1);
+    }
+    return [...counts]
+      .filter(([, n]) => n >= 2)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 12)
+      .map(([name, n]) => ({ name, titles: n, share: n / listed.length, listed_titles: listed.length, companies: counts.size }));
+  },
+});
+
+dash.calc('release_counts', {
+  inputs: ['titles'],
+  title: 'Releases per week, month, quarter and year',
+  description: 'Dated films and series counted per week (starting Monday), per month, per quarter and per year, with empty periods filled as zero. Undated titles are left out.',
+  fn: (titles) => {
+    const iso = (d) => d.toISOString().slice(0, 10);
+    const startOf = {
+      week: (s) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return iso(d); },
+      month: (s) => s.slice(0, 7) + '-01',
+      quarter: (s) => s.slice(0, 5) + String(Math.floor((Number(s.slice(5, 7)) - 1) / 3) * 3 + 1).padStart(2, '0') + '-01',
+      year: (s) => s.slice(0, 4) + '-01-01',
+    };
+    const next = {
+      week: (d) => d.setUTCDate(d.getUTCDate() + 7),
+      month: (d) => d.setUTCMonth(d.getUTCMonth() + 1),
+      quarter: (d) => d.setUTCMonth(d.getUTCMonth() + 3),
+      year: (d) => d.setUTCFullYear(d.getUTCFullYear() + 1),
+    };
+    const dated = titles.filter((t) => t.release_date);
+    const out = [];
+    for (const period of ['week', 'month', 'quarter', 'year']) {
+      const m = new Map();
+      for (const t of dated) {
+        const k = startOf[period](t.release_date);
+        const e = m.get(k) || { films: 0, series: 0, titles: [] };
+        if (t.media_type === 'tv') e.series += 1; else e.films += 1;
+        e.titles.push(t.title);
+        m.set(k, e);
+      }
+      const keys = [...m.keys()].sort();
+      if (!keys.length) continue;
+      for (const d = new Date(keys[0] + 'T00:00:00Z'); iso(d) <= keys[keys.length - 1]; next[period](d)) {
+        const k = iso(d);
+        const e = m.get(k);
+        out.push({ period, start: k, total: e ? e.films + e.series : 0, films: e ? e.films : 0, series: e ? e.series : 0, titles: e ? e.titles.join('; ') : '' });
+      }
+    }
+    return out;
+  },
+});
+</script>
+
+<script>
+(() => {
+  const root = document.querySelector('.uc');
+  root.style.setProperty('--uc-accent', dash.colors[0]);
+  const fmt = d3.format(',');
+  const fmtDate = (s) => (s ? d3.utcFormat('%b %-d, %Y')(new Date(s + 'T00:00:00Z')) : 'TBA');
+  const fmtShort = (s) => d3.utcFormat('%b %-d')(new Date(s + 'T00:00:00Z'));
+  const todayStr = () => new Date().toISOString().slice(0, 10);
+  const soonStr = () => new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+
+  // External links. TMDB titles link straight to their page; people link to a name search,
+  // since the exports carry no person ids.
+  const tmdbTitle = (t) => `https://www.themoviedb.org/${t.media_type}/${encodeURIComponent(t.tmdb_id)}`;
+  const tmdbPerson = (name) => `https://www.themoviedb.org/search/person?query=${encodeURIComponent(name)}`;
+  const imdbPerson = (name) => `https://www.imdb.com/find/?q=${encodeURIComponent(name)}&s=nm`;
+  const imdbTitle = (title) => `https://www.imdb.com/find/?q=${encodeURIComponent(title)}&s=tt`;
+  const link = (href, text, cls = 'uc-link', label) => {
+    const a = document.createElement('a');
+    a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = cls;
+    a.textContent = text;
+    if (label) a.setAttribute('aria-label', label);
+    return a;
+  };
+  // A cell of comma-separated names, each a TMDB search link; its text stays the plain list.
+  const namesCell = (list, cls) => {
+    const td = document.createElement('td');
+    if (cls) td.className = cls;
+    if (!list) { td.textContent = '—'; return td; }
+    list.split(', ').forEach((n, i) => {
+      if (i) td.append(', ');
+      td.append(link(tmdbPerson(n), n));
+    });
+    return td;
+  };
+
+  const fail = (el) => {
+    el.classList.remove('dash-skeleton');
+    const div = document.createElement('div');
+    div.className = 'uc-fail';
+    div.textContent = 'Failed to load';
+    el.replaceChildren(div);
+  };
+  const failed = (s) => s.status === 'error' || s.status === 'connect' || s.status === 'declined' || s.status === 'missing';
+  const failRow = (tb, cols) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = cols; fail(td); tr.appendChild(td); tb.replaceChildren(tr); };
+
+  const state = { status: 'Upcoming', type: '', crew: '', studio: '', network: '', release: '', q: '', sort: 'release_date', dir: 1, picked: null };
+
+  // Tiles and takeaway
+  function drawSummary() {
+    const s = dash.data('summary');
+    const vals = document.querySelectorAll('#tiles [data-source="summary"]');
+    const take = document.getElementById('takeaway');
+    if (s.status !== 'ok' || !s.data.length) {
+      vals.forEach((el) => { if (failed(s)) fail(el); else { if (el.classList.contains('uc-tile-value')) el.classList.add('dash-skeleton'); el.textContent = '—'; } });
+      if (failed(s)) take.textContent = '';
+      return;
+    }
+    const r = s.data[0];
+    vals.forEach((el) => { el.classList.remove('dash-skeleton'); el.textContent = fmt(r[el.dataset.field]); });
+    const b = (field, text) => {
+      const el = document.createElement('b');
+      el.dataset.source = 'summary'; el.dataset.field = field; el.dataset.row = '0';
+      el.textContent = text;
+      return el;
+    };
+    const parts = [];
+    if (r.upcoming) {
+      parts.push(b('next30', fmt(r.next30)), ' titles release in the next 30 days, starting with ',
+        b('next_title', r.next_title), ' on ', fmtShort(r.next_date), '. ');
+    } else {
+      parts.push('Nothing dated is still to release. ');
+    }
+    if (r.undated) parts.push(b('undated', fmt(r.undated)), ' titles have no release date on TMDB yet');
+    if (r.catalog) parts.push(r.undated ? ', and ' : '', b('catalog', fmt(r.catalog)), ' are catalog titles from before 2025');
+    if (r.undated || r.catalog) parts.push('.');
+    take.replaceChildren(...parts);
+  }
+
+  // Releases chart (week / month / year)
+  const tip = document.createElement('div');
+  tip.className = 'uc-tip'; tip.hidden = true;
+  const periodSel = document.getElementById('release-period');
+  periodSel.addEventListener('change', () => drawReleases());
+  const PERIOD = {
+    week: { title: 'Releases per week', floor: d3.utcMonday, label: (s) => 'Week of ' + fmtShort(s) },
+    month: { title: 'Releases per month', floor: d3.utcMonth, label: (s) => d3.utcFormat('%B %Y')(new Date(s + 'T00:00:00Z')) },
+    quarter: {
+      title: 'Releases per quarter',
+      floor: {
+        floor: (d) => new Date(Date.UTC(d.getUTCFullYear(), Math.floor(d.getUTCMonth() / 3) * 3, 1)),
+        offset: (d, n) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 3 * n, 1)),
+      },
+      label: (s) => `Q${Math.floor((Number(s.slice(5, 7)) - 1) / 3) + 1} ${s.slice(0, 4)}`,
+    },
+    year: { title: 'Releases per year', floor: d3.utcYear, label: (s) => s.slice(0, 4) },
+  };
+  function drawReleases() {
+    const el = document.getElementById('release-chart');
+    const period = periodSel.value;
+    const P = PERIOD[period];
+    document.getElementById('release-title').textContent = P.title;
+    document.getElementById('release-note').textContent = period === 'week'
+      ? "Dated films and series. Blue is this week and later; the dashed line is today. Undated titles aren't shown. Click a bar to filter the table."
+      : `Dated films and series. Blue is this ${period} and later. Undated titles aren't shown. Click a bar to filter the table.`;
+    const s = dash.data('release_counts');
+    if (failed(s)) { fail(el); return; }
+    if (s.status !== 'ok') { el.replaceChildren(); el.classList.add('dash-skeleton'); return; }
+    el.classList.remove('dash-skeleton');
+    const rows = s.data.filter((d) => d.period === period);
+    const W = Math.max(el.clientWidth, 280), H = 220;
+    el.replaceChildren();
+    if (!rows.length) return;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', P.title);
+    const max = d3.max(rows, (d) => d.total) || 1;
+    const yTicks = d3.scaleLinear([0, max], [0, 1]).ticks(Math.min(max, 4)).filter(Number.isInteger);
+    const probe = svg.append('text').attr('font-size', 11).text(fmt(max));
+    const left = probe.node().getComputedTextLength() + 10;
+    probe.remove();
+    const m = { t: 18, r: 8, b: 26, l: left };
+    const x = d3.scaleBand(rows.map((d) => d.start), [m.l, W - m.r]).paddingInner(period === 'week' ? 0.25 : 0.35);
+    const y = d3.scaleLinear([0, max], [H - m.b, m.t]);
+    const g = svg.append('g');
+    g.selectAll('line.grid').data(yTicks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d))
+      .attr('stroke', 'var(--cds-chart-grid)').attr('stroke-width', 1);
+    g.selectAll('text.yt').data(yTicks).join('text').attr('x', m.l - 6).attr('y', (d) => y(d)).attr('dy', '0.32em').attr('text-anchor', 'end')
+      .attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text((d) => fmt(d));
+    // x labels
+    let lastKey = '', lastEnd = -Infinity;
+    rows.forEach((d, i) => {
+      const dt = new Date(d.start + 'T00:00:00Z');
+      let text, anchor = 'middle', xx = x(d.start) + x.bandwidth() / 2;
+      if (period === 'week') {
+        const mo = d.start.slice(0, 7);
+        if (mo === lastKey) return;
+        lastKey = mo;
+        anchor = 'start'; xx = x(d.start);
+        text = d3.utcFormat(dt.getUTCMonth() === 0 || i === 0 ? '%b %Y' : '%b')(dt);
+      } else if (period === 'quarter') {
+        const q = Math.floor(dt.getUTCMonth() / 3) + 1;
+        text = q === 1 || i === 0 ? `Q${q} ${dt.getUTCFullYear()}` : `Q${q}`;
+      } else if (period === 'month') {
+        text = d3.utcFormat(dt.getUTCMonth() === 0 || i === 0 ? '%b %Y' : '%b')(dt);
+      } else {
+        text = d.start.slice(0, 4);
+      }
+      const t = g.append('text').attr('y', H - 8).attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').attr('text-anchor', anchor).text(text);
+      const w = t.node().getComputedTextLength();
+      const x0 = anchor === 'middle' ? xx - w / 2 : xx;
+      if (x0 < lastEnd + 8) { t.remove(); return; }
+      t.attr('x', xx);
+      lastEnd = x0 + w;
+    });
+    g.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b).attr('stroke', 'var(--cds-chart-axis)');
+    const today = todayStr();
+    const tDate = new Date(today + 'T00:00:00Z');
+    const curStart = d3.utcFormat('%Y-%m-%d')(P.floor.floor(tDate));
+    const bw = Math.min(x.bandwidth(), period === 'week' ? 32 : 48);
+    const off = (x.bandwidth() - bw) / 2;
+    const bars = g.selectAll('rect.bar').data(rows.filter((d) => d.total > 0)).join('rect')
+      .attr('x', (d) => x(d.start) + off).attr('width', bw)
+      .attr('y', (d) => y(d.total)).attr('height', (d) => y(0) - y(d.total))
+      .attr('rx', Math.min(4, bw / 2))
+      .attr('fill', (d) => (d.start >= curStart ? dash.colors[0] : 'var(--cds-chart-muted)'))
+      .attr('stroke', (d) => (state.release && state.release.start === d.start && state.release.label === P.label(d.start) ? 'var(--color-fg)' : 'none')).attr('stroke-width', 2);
+    const firstS = rows[0].start, lastS = rows[rows.length - 1].start;
+    if (period === 'week' && today >= firstS) {
+      let tx;
+      if (x(curStart) !== undefined) {
+        const s0 = P.floor.floor(tDate), s1 = P.floor.offset(s0, 1);
+        tx = x(curStart) + x.step() * ((tDate - s0) / (s1 - s0));
+      } else if (curStart > lastS) tx = W - m.r;
+      if (tx !== undefined) {
+        g.append('line').attr('x1', tx).attr('x2', tx).attr('y1', m.t - 6).attr('y2', H - m.b)
+          .attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+        const lbl = g.append('text').attr('y', m.t - 8).attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text('Today');
+        const lw = lbl.node().getComputedTextLength();
+        lbl.attr('x', Math.min(Math.max(tx - lw / 2, m.l), W - m.r - lw));
+      }
+    }
+    el.appendChild(tip);
+    g.selectAll('rect.hit').data(rows).join('rect').attr('class', 'hit')
+      .attr('x', (d) => x(d.start) - (x.step() - x.bandwidth()) / 2).attr('width', x.step())
+      .attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent')
+      .on('mousemove', (event, d) => {
+        bars.attr('opacity', (b) => (b.start === d.start ? 1 : 0.45));
+        tip.hidden = false;
+        const head = document.createElement('div'); head.className = 'uc-tip-date'; head.textContent = P.label(d.start);
+        const parts = [];
+        if (d.films) parts.push(d.films === 1 ? '1 film' : fmt(d.films) + ' films');
+        if (d.series) parts.push(d.series === 1 ? '1 series' : fmt(d.series) + ' series');
+        const n = document.createElement('div'); n.textContent = parts.length ? parts.join(' · ') : 'No releases';
+        const list = d.titles ? d.titles.split('; ') : [];
+        const t = document.createElement('div');
+        t.textContent = list.slice(0, 8).join('; ') + (list.length > 8 ? `; +${list.length - 8} more` : '');
+        const hint = document.createElement('div'); hint.className = 'uc-tip-date';
+        hint.textContent = state.release && state.release.start === d.start && state.release.label === P.label(d.start) ? 'Click to clear the filter' : 'Click to filter the table';
+        tip.replaceChildren(head, n, ...(list.length ? [t] : []), ...(d.total ? [hint] : []));
+        const [px, py] = d3.pointer(event, el);
+        const tw = tip.offsetWidth;
+        tip.style.left = Math.min(Math.max(px - tw / 2, 0), el.clientWidth - tw) + 'px';
+        tip.style.top = Math.max(py - tip.offsetHeight - 12, 0) + 'px';
+      })
+      .on('mouseleave', () => { tip.hidden = true; bars.attr('opacity', 1); })
+      .style('cursor', (d) => (d.total ? 'pointer' : 'default'))
+      .on('click', (event, d) => {
+        if (!d.total) return;
+        const end = d3.utcFormat('%Y-%m-%d')(P.floor.offset(new Date(d.start + 'T00:00:00Z'), 1));
+        applyChartFilter('release', { start: d.start, end, label: P.label(d.start) });
+      });
+  }
+
+  // Studio / network ranked bars
+  const fmtPct = d3.format('.0%');
+  function drawRank(id, el, filterKey, unit, empty) {
+    const s = dash.data(id);
+    if (failed(s)) { fail(el); return; }
+    if (s.status !== 'ok') { el.replaceChildren(); el.classList.add('dash-skeleton'); return; }
+    el.classList.remove('dash-skeleton');
+    const rows = s.data;
+    if (!rows.length) {
+      const p = document.createElement('p'); p.className = 'uc-card-note'; p.textContent = empty;
+      el.replaceChildren(p); return;
+    }
+    const max = d3.max(rows, (d) => d.titles) || 1;
+    const items = rows.map((d, i) => {
+      const row = document.createElement('div'); row.className = 'uc-role';
+      const lab = document.createElement('span'); lab.textContent = d.name; lab.title = d.name;
+      const track = document.createElement('div');
+      const bar = document.createElement('div'); bar.className = 'uc-role-bar' + (i === 0 ? ' is-lead' : '');
+      bar.style.width = Math.max((d.titles / max) * 100, 1) + '%';
+      track.appendChild(bar);
+      const n = document.createElement('span'); n.className = 'uc-role-n'; n.textContent = `${fmt(d.titles)} · ${fmtPct(d.share)}`;
+      const picked = state[filterKey] === d.name;
+      row.title = `${d.name}: ${fmt(d.titles)} of ${fmt(d.listed_titles)} ${unit} (${fmtPct(d.share)}). ${picked ? 'Click to clear the filter' : 'Click to filter the table'}`;
+      row.tabIndex = 0;
+      row.setAttribute('role', 'button');
+      row.setAttribute('aria-pressed', String(picked));
+      if (picked) row.classList.add('is-picked');
+      row.addEventListener('click', () => applyChartFilter(filterKey, d.name));
+      row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); applyChartFilter(filterKey, d.name); } });
+      row.append(lab, track, n);
+      return row;
+    });
+    const more = rows[0].companies - rows.length;
+    if (more > 0) {
+      const p = document.createElement('p'); p.className = 'uc-rank-more';
+      p.textContent = `+${fmt(more)} more, out of ${fmt(rows[0].listed_titles)} ${unit} that list one`;
+      items.push(p);
+    }
+    el.replaceChildren(...items);
+  }
+  function drawCompanies() {
+    drawRank('studio_rank', document.getElementById('studios-chart'), 'studio', 'titles', 'No titles with a studio on two or more titles.');
+    drawRank('network_rank', document.getElementById('networks-chart'), 'network', 'series', 'No networks on two or more titles.');
+  }
+
+  // Chart clicks filter the Films and series table. They switch the status filter to All,
+  // since the charts count titles of every status.
+  const showAllStatuses = () => {
+    state.status = '';
+    document.querySelectorAll('#status-seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === '')));
+  };
+  const applyChartFilter = (key, value) => {
+    const same = value && typeof value === 'object' ? state[key] && state[key].label === value.label : state[key] === value;
+    state[key] = same ? '' : value;
+    if (state[key]) showAllStatuses();
+    drawCrewSize(); drawCompanies(); drawReleases(); drawTitles();
+    if (state[key]) document.getElementById('title-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  // Crew size histogram
+  const fmtPct0 = d3.format('.0%');
+  const crewTip = document.createElement('div');
+  crewTip.className = 'uc-tip'; crewTip.hidden = true;
+  function drawCrewSize() {
+    const el = document.getElementById('crew-chart');
+    const s = dash.data('crew_size');
+    if (failed(s)) { fail(el); return; }
+    if (s.status !== 'ok') { el.replaceChildren(); el.classList.add('dash-skeleton'); return; }
+    el.classList.remove('dash-skeleton');
+    const rows = s.data;
+    const W = Math.max(el.clientWidth, 260), H = 220;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Titles by crew size');
+    const m = { t: 22, r: 4, b: 40, l: 4 };
+    const x = d3.scaleBand(rows.map((d) => d.bin), [m.l, W - m.r]).paddingInner(0.28).paddingOuter(0.1);
+    const max = d3.max(rows, (d) => d.titles) || 1;
+    const y = d3.scaleLinear([0, max], [H - m.b, m.t]);
+    const g = svg.append('g');
+    g.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b).attr('stroke', 'var(--cds-chart-axis)');
+    const big = (d) => d.min >= 11;
+    const bw = Math.min(x.bandwidth(), 56);
+    const off = (x.bandwidth() - bw) / 2;
+    const bars = g.selectAll('rect.bar').data(rows).join('rect').attr('class', 'bar')
+      .attr('x', (d) => x(d.bin) + off).attr('width', bw)
+      .attr('y', (d) => y(d.titles)).attr('height', (d) => Math.max(y(0) - y(d.titles), d.titles ? 2 : 0))
+      .attr('rx', 4)
+      .attr('fill', (d) => (big(d) ? dash.colors[0] : 'var(--cds-chart-muted)'))
+      .attr('stroke', (d) => (state.crew === d.bin ? 'var(--color-fg)' : 'none')).attr('stroke-width', 2);
+    g.selectAll('text.v').data(rows).join('text').attr('x', (d) => x(d.bin) + x.bandwidth() / 2).attr('y', (d) => y(d.titles) - 6)
+      .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--color-fg)').style('font-variant-numeric', 'tabular-nums').text((d) => fmt(d.titles));
+    g.selectAll('text.l').data(rows).join('text').attr('x', (d) => x(d.bin) + x.bandwidth() / 2).attr('y', H - m.b + 16)
+      .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text((d) => d.bin);
+    g.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 6).attr('text-anchor', 'middle').attr('font-size', 11)
+      .attr('fill', 'var(--color-fg-muted)').text('Key credits per title');
+    el.appendChild(crewTip);
+    g.selectAll('rect.hit').data(rows).join('rect').attr('class', 'hit')
+      .attr('x', (d) => x(d.bin) - (x.step() - x.bandwidth()) / 2).attr('width', x.step())
+      .attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent').style('cursor', 'pointer')
+      .on('mousemove', (event, d) => {
+        bars.attr('opacity', (b) => (b.bin === d.bin ? 1 : 0.5));
+        crewTip.hidden = false;
+        const head = document.createElement('div'); head.className = 'uc-tip-date'; head.textContent = `${d.bin} key credit${d.bin === '1' ? '' : 's'}`;
+        const a = document.createElement('div'); a.textContent = `${fmt(d.titles)} titles · ${fmtPct0(d.share)} of all`;
+        const b2 = document.createElement('div'); b2.textContent = `${fmt(d.upcoming)} still to release`;
+        const c = document.createElement('div'); c.className = 'uc-tip-date'; c.textContent = state.crew === d.bin ? 'Click to clear the filter' : 'Click to filter the table';
+        crewTip.replaceChildren(head, a, b2, c);
+        const [px, py] = d3.pointer(event, el);
+        const tw = crewTip.offsetWidth;
+        crewTip.style.left = Math.min(Math.max(px - tw / 2, 0), el.clientWidth - tw) + 'px';
+        crewTip.style.top = Math.max(py - crewTip.offsetHeight - 12, 0) + 'px';
+      })
+      .on('mouseleave', () => { crewTip.hidden = true; bars.attr('opacity', 1); })
+      .on('click', (event, d) => {
+        applyChartFilter('crew', d.bin);
+      });
+  }
+
+  // Repeat names
+  const repeatSort = { key: 'titles_count', dir: -1 };
+  let repeatQuery = '';
+  const repeatSearch = document.getElementById('repeat-search');
+  repeatSearch.addEventListener('input', () => { repeatQuery = repeatSearch.value.trim().toLowerCase(); drawRepeat(); });
+  document.querySelectorAll('#repeat-table th[data-k]').forEach((th) => {
+    th.querySelector('button').addEventListener('click', () => {
+      const k = th.dataset.k;
+      if (repeatSort.key === k) repeatSort.dir = -repeatSort.dir;
+      else { repeatSort.key = k; repeatSort.dir = k === 'titles_count' ? -1 : 1; }
+      drawRepeat();
+    });
+  });
+  function drawRepeat() {
+    const tb = document.querySelector('#repeat-table tbody');
+    const s = dash.data('repeat_people');
+    if (failed(s)) { failRow(tb, 5); return; }
+    if (s.status !== 'ok') { tb.replaceChildren(); return; }
+    const k = repeatSort.key, dir = repeatSort.dir;
+    const rq = repeatQuery;
+    const matched = rq ? s.data.filter((d) => [d.person_name, d.roles, d.titles].join(' ').toLowerCase().includes(rq)) : s.data;
+    document.getElementById('repeat-count').textContent = `${fmt(matched.length)} of ${fmt(s.data.length)}`;
+    const rows = matched.slice().sort((a, b) =>
+      (k === 'titles_count' ? a[k] - b[k] : String(a[k]).localeCompare(String(b[k]))) * dir ||
+      b.titles_count - a.titles_count || a.person_name.localeCompare(b.person_name));
+    document.querySelectorAll('#repeat-table th[data-k]').forEach((th) => {
+      if (th.dataset.k === k) th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort');
+    });
+    tb.replaceChildren(...rows.map((d) => {
+      const tr = document.createElement('tr');
+      const a = document.createElement('td'); a.append(link(tmdbPerson(d.person_name), d.person_name));
+      const b = document.createElement('td'); b.className = 'num'; b.textContent = fmt(d.titles_count);
+      const r = document.createElement('td'); r.textContent = d.roles;
+      const c = document.createElement('td');
+      d.titles.split('; ').forEach((t, i) => {
+        if (i) c.append('; ');
+        c.append(link(imdbTitle(t), t, 'uc-link', `Find ${t} on IMDb`));
+      });
+      const e = document.createElement('td'); e.append(link(imdbPerson(d.person_name), 'IMDb ↗', 'uc-ext', `Find ${d.person_name} on IMDb`));
+      tr.append(a, b, r, c, e);
+      return tr;
+    }));
+  }
+
+  // Titles table
+  const segment = (id, keyName) => {
+    const seg = document.getElementById(id);
+    seg.addEventListener('click', (e) => {
+      const btn = e.target.closest('button'); if (!btn) return;
+      state[keyName] = btn.dataset.v;
+      seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      drawTitles();
+    });
+  };
+  segment('status-seg', 'status');
+  segment('type-seg', 'type');
+  const search = document.getElementById('title-search');
+  search.addEventListener('input', () => { state.q = search.value.trim().toLowerCase(); drawTitles(); });
+  document.querySelectorAll('#titles-table th').forEach((th) => {
+    th.querySelector('button').addEventListener('click', () => {
+      const k = th.dataset.k;
+      if (state.sort === k) state.dir = -state.dir; else { state.sort = k; state.dir = k === 'credits' ? -1 : 1; }
+      drawTitles();
+    });
+  });
+  for (const key of ['crew', 'studio', 'network', 'release']) {
+    document.getElementById(key + '-chip').addEventListener('click', () => { state[key] = ''; drawCrewSize(); drawCompanies(); drawReleases(); drawTitles(); });
+  }
+  const titlesBody = document.querySelector('#titles-table tbody');
+  const pick = (tr) => { if (!tr) return; state.picked = tr.dataset.key; drawTitles(); drawCrew(); };
+  titlesBody.addEventListener('click', (e) => { if (e.target.closest('a')) return; pick(e.target.closest('tr[data-key]')); });
+  titlesBody.addEventListener('keydown', (e) => { if (e.target.closest('a')) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e.target.closest('tr[data-key]')); } });
+
+  let titlesByKey = new Map();
+  function drawTitles() {
+    const s = dash.data('titles');
+    const count = document.getElementById('title-count');
+    if (failed(s)) { failRow(titlesBody, 8); count.textContent = ''; return; }
+    if (s.status !== 'ok') { titlesBody.replaceChildren(); return; }
+    const all = s.data;
+    titlesByKey = new Map(all.map((t) => [t.key, t]));
+    if (!state.picked) {
+      const next = all.find((t) => t.status === 'Upcoming') || all[0];
+      state.picked = next ? next.key : null;
+    }
+    const q = state.q;
+    const crewBin = state.crew ? (dash.data('crew_size').data || []).find((b) => b.bin === state.crew) : null;
+    const setChip = (id, text) => { const c = document.getElementById(id); c.hidden = !text; c.textContent = text ? text + ' ×' : ''; };
+    setChip('crew-chip', crewBin ? `Crew ${crewBin.bin}` : '');
+    setChip('studio-chip', state.studio);
+    setChip('network-chip', state.network);
+    setChip('release-chip', state.release ? state.release.label : '');
+    const hasCompany = (list, name) => String(list || '').split('; ').map((x) => x.trim()).includes(name);
+    let rows = all.filter((t) => (!state.status || t.status === state.status) && (!state.type || t.media_type === state.type) &&
+      (!crewBin || (t.credits >= crewBin.min && t.credits <= crewBin.max)) &&
+      (!state.studio || hasCompany(t.studios, state.studio)) &&
+      (!state.network || hasCompany(t.networks, state.network)) &&
+      (!state.release || (t.release_date >= state.release.start && t.release_date < state.release.end)) &&
+      (!q || [t.title, t.director, t.exec_producers, t.studios, t.networks].join(' ').toLowerCase().includes(q)));
+    const k = state.sort, dir = state.dir;
+    const val = (t) => (k === 'release_date' ? (t.release_date || '9999') : String(t[k] || '￿'));
+    rows = rows.slice().sort((a, b) => (k === 'credits' ? (a[k] - b[k]) : val(a).localeCompare(val(b))) * dir || (a.release_date || '9999').localeCompare(b.release_date || '9999'));
+    document.querySelectorAll('#titles-table th').forEach((th) => {
+      if (th.dataset.k === k) th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort');
+    });
+    count.textContent = `${fmt(rows.length)} of ${fmt(all.length)}`;
+    const soon = soonStr();
+    titlesBody.replaceChildren(...rows.map((t) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = t.key;
+      tr.tabIndex = 0;
+      if (t.key === state.picked) tr.className = 'is-picked';
+      const td = (text, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = text; return c; };
+      const tt = document.createElement('td'); tt.className = 't';
+      tt.append(link(tmdbTitle(t), t.title, 'uc-link', `${t.title} on TMDB`));
+      const st = document.createElement('td');
+      const pill = document.createElement('span');
+      const isSoon = t.status === 'Upcoming' && t.release_date <= soon;
+      pill.className = 'uc-pill ' + (t.status === 'Upcoming' ? (isSoon ? 'soon' : 'up') : t.status === 'Released' ? 'out' : 'tbd');
+      pill.textContent = t.status;
+      st.appendChild(pill);
+      tr.append(tt, td(fmtDate(t.release_date)), st, namesCell(t.director),
+        namesCell(t.exec_producers, 'hide-narrow'), td(t.studios || '—', 'hide-narrow'), td(t.networks || '—', 'hide-narrow'), td(fmt(t.credits), 'num'));
+      return tr;
+    }));
+  }
+
+  // Crew panel
+  const deptOrder = ['Directing', 'Writing', 'Production', 'Camera', 'Editing'];
+  function drawCrew() {
+    const tb = document.querySelector('#crew-table tbody');
+    const title = document.getElementById('crew-title');
+    const meta = document.getElementById('crew-meta');
+    const links = document.getElementById('crew-links');
+    const s = dash.data('all_credits');
+    if (failed(s)) { failRow(tb, 3); title.textContent = ''; links.replaceChildren(); return; }
+    if (s.status !== 'ok' || !state.picked) { tb.replaceChildren(); return; }
+    const rows = s.data.filter((r) => r.media_type + '-' + r.tmdb_id === state.picked);
+    if (!rows.length) { tb.replaceChildren(); title.textContent = '—'; meta.textContent = ''; links.replaceChildren(); return; }
+    const t = rows[0];
+    title.textContent = t.title;
+    meta.textContent = `${t.media_type === 'tv' ? 'Series' : 'Film'} · ${fmtDate(t.release_date)} · ${fmt(rows.length)} credits`;
+    links.replaceChildren(link(tmdbTitle(t), 'TMDB page ↗', 'uc-ext'), link(imdbTitle(t.title), 'Search IMDb ↗', 'uc-ext'));
+    const rank = (d) => { const i = deptOrder.indexOf(d); return i < 0 ? 99 : i; };
+    const sorted = rows.slice().sort((a, b) => rank(a.department) - rank(b.department) || a.role.localeCompare(b.role) || a.person_name.localeCompare(b.person_name));
+    tb.replaceChildren(...sorted.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = [r.media_type, r.tmdb_id, r.person_name, r.role].map((v) => encodeURIComponent(String(v))).join(',');
+      const a = document.createElement('td'); a.append(link(tmdbPerson(r.person_name), r.person_name, 'uc-link', `Find ${r.person_name} on TMDB`));
+      const b = document.createElement('td'); b.textContent = r.role;
+      const c = document.createElement('td'); c.append(link(imdbPerson(r.person_name), 'IMDb ↗', 'uc-ext', `Find ${r.person_name} on IMDb`));
+      tr.append(a, b, c);
+      return tr;
+    }));
+  }
+
+  // TODO(Paul): add a "Model: likely big productions" card.
+  //   1. In the HTML above, copy the "Crew size" card (id="crew-size") and give it id="predictions".
+  //   2. Read the rows with: const preds = dash.data('predictions').data;
+  //      (fields: media_type, tmdb_id, title, labelled, big_production, p_big_production)
+  //   3. Draw the top 15 by p_big_production as a horizontal bar chart -- drawCompanies() is a good
+  //      pattern to copy -- or a histogram of p_big_production like drawCrewSize().
+  //   4. Call your drawPredictions() below, rebuild with scripts/build_dashboard.py, and open index.html.
+  dash.onData(() => {
+    drawSummary();
+    drawReleases();
+    drawCrewSize();
+    drawCompanies();
+    drawRepeat();
+    drawTitles();
+    drawCrew();
+  });
+
+  const named = document.getElementById(location.hash.slice(1));
+  if (named) named.scrollIntoView();
+})();
+</script>
+
+<footer class="foot">
+  <span>Snapshot of TMDB exports, built __BUILD_DATE__ (__N_TITLES__ titles). Titles released more than 14 days before the day you open this page are hidden.</span>
+  <span>This product uses the TMDB API but is not endorsed or certified by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>.</span>
+</footer>
+</main>
+</body>
+</html>

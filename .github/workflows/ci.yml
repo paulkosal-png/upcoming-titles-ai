@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-train:
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_TRACKING_URI: sqlite:///mlflow.db
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: Pipeline on sample data (features -> train)
+        run: |
+          python -m src.features.build_features --input-dir data/sample --output data/processed/title_features.csv
+          python -m src.models.train
+          cat reports/metrics.json
+
+      - name: LLM step without a key (must degrade gracefully)
+        run: python -m src.llm.classify_titles --limit 10
+
+      - name: Build dashboard
+        run: python scripts/build_dashboard.py
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sample-run
+          path: |
+            reports/
+            data/processed/predictions.csv
+            dashboard/index.html

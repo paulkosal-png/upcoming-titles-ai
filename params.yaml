@@ -1,0 +1,28 @@
+# Parameters read by src/models/train.py and tracked by DVC (dvc params diff).
+train:
+  model: random_forest        # random_forest | logistic_regression
+  test_size: 0.25
+  cv_folds: 5
+  random_state: 42
+  n_estimators: 300
+  max_depth: 6
+  # Features the model is allowed to see. Studio/network counts are left OUT on
+  # purpose: the label is derived from studio/network names, so counting them
+  # leaks part of the answer. Try adding n_studios / n_networks and watch the
+  # metrics rise (CV ROC-AUC ~0.87 -> ~0.90 on the full data) --
+  # that is a leakage lesson, not a better model.
+  features:
+    - n_credits
+    - n_people
+    - n_roles
+    - n_directors
+    - n_exec_producers
+    - n_producers
+    - has_dop
+    - has_editor
+    - has_creator
+    - has_known_director
+    - repeat_person_count
+    - is_tv
+    - has_release_date
+    - release_month

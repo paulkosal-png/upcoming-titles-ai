@@ -1,0 +1,41 @@
+# Secrets
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Data: full TMDB exports stay local (TMDB terms + repo size). Only data/sample/ is committed.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/cache/*
+!data/cache/.gitkeep
+*.zip
+dashboard/index_full.html
+
+# ML artifacts
+mlruns/
+mlartifacts/
+mlflow.db
+models/*
+!models/.gitkeep
+
+# DVC local state (dvc.yaml and dvc.lock ARE committed)
+/.dvc/cache
+/.dvc/tmp
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

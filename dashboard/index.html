@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upcoming Titles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --font-anthropic-sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-anthropic-serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --color-bg: #f5f6f8; --color-panel: #ffffff; --color-fg: #16181d; --color-fg-muted: #5d6370;
+    --color-border-line: #e1e4ea; --color-ok: #1f7a4d; --color-warn: #a35a00; --color-bad: #c2362f;
+    --uc-accent-base: #2f5fd0;
+    --cds-chart-muted: #c3c9d4; --cds-chart-grid: #eceef2; --cds-chart-axis: #b9bfca; --cds-chart-reference: #7a8190;
+    --cds-surface-popover: #ffffff; --cds-border: #d8dce3; --cds-text-secondary: #5d6370;
+    --cds-shadow-popover: 0 6px 20px rgba(20, 24, 33, .12);
+    --cds-font-size-caption: 12.5px; --cds-font-size-body: 15px; --cds-font-size-heading: 17px; --cds-font-size-title: 30px;
+    --cds-font-weight-medium: 500;
+    --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 16px; --cds-gap-lg: 24px; --cds-gap-xl: 32px;
+    --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 14px; --cds-pad-lg: 20px;
+    --cds-radius: 10px; --cds-dur-slow: 300ms;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #111318; --color-panel: #1a1d24; --color-fg: #eceef2; --color-fg-muted: #9aa1ad;
+      --color-border-line: #2b2f38; --color-ok: #4cc28a; --color-warn: #e6a23c; --color-bad: #f0716a;
+      --uc-accent-base: #7aa2ff;
+      --cds-chart-muted: #444b58; --cds-chart-grid: #252932; --cds-chart-axis: #4a505c; --cds-chart-reference: #8b93a1;
+      --cds-surface-popover: #22262e; --cds-border: #353a45; --cds-text-secondary: #9aa1ad;
+      --cds-shadow-popover: 0 6px 20px rgba(0, 0, 0, .45);
+      color-scheme: dark;
+    }
+  }
+  html, body { margin: 0; }
+  body { background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: 14px; line-height: 1.45; }
+  .wrap { max-width: 1400px; margin-inline: auto; padding-block: 32px 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .dash-skeleton { color: transparent !important; background: var(--color-border-line); border-radius: 6px; }
+  .uc-chart.dash-skeleton, .uc-roles.dash-skeleton { background: none; }
+  .foot { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--color-border-line); color: var(--color-fg-muted); font-size: 12px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  .foot a { color: inherit; }
+</style>
+<!-- D3 v7.8.5 (ISC licence, https://d3js.org) loaded from a CDN to keep the repo small. -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+<!-- Data is injected here by scripts/build_dashboard.py. Do not edit index.html by hand; edit template.html. -->
+<script type="application/json" id="uc-data">{"upcoming_releases":[{"media_type":"movie","tmdb_id":"1024604","title":"Frozen III","release_date":"","studios":"Walt Disney Animation Studios","networks":"","person_name":"Jennifer Lee","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1024604","title":"Frozen III","release_date":"","studios":"Walt Disney Animation Studios","networks":"","person_name":"Jared Bush","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1024604","title":"Frozen III","release_date":"","studios":"Walt Disney Animation Studios","networks":"","person_name":"Peter Del Vecho","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1090869","title":"The Lord of the Rings: The Hunt for Gollum","release_date":"","studios":"Domain Entertainment; Middle-earth Enterprises; New Line Cinema; The Imaginarium; WingNut Films","networks":"","person_name":"Jared Connon","role":"Co-Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1090869","title":"The Lord of the Rings: The Hunt for Gollum","release_date":"","studios":"Domain Entertainment; Middle-earth Enterprises; New Line Cinema; The Imaginarium; WingNut Films","networks":"","person_name":"Andy Serkis","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1090869","title":"The Lord of the Rings: The Hunt for Gollum","release_date":"","studios":"Domain Entertainment; Middle-earth Enterprises; New Line Cinema; The Imaginarium; WingNut Films","networks":"","person_name":"James Friend","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1090869","title":"The Lord of the Rings: The Hunt for Gollum","release_date":"","studios":"Domain Entertainment; Middle-earth Enterprises; New Line Cinema; The Imaginarium; WingNut Films","networks":"","person_name":"Andy Serkis","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1090869","title":"The Lord of the Rings: The Hunt for Gollum","release_date":"","studios":"Domain Entertainment; Middle-earth Enterprises; New Line Cinema; The Imaginarium; WingNut Films","networks":"","person_name":"Jonathan Cavendish","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1090869","title":"The Lord of the Rings: The Hunt for Gollum","release_date":"","studios":"Domain Entertainment; Middle-earth Enterprises; New Line Cinema; The Imaginarium; WingNut Films","networks":"","person_name":"Ken Kamins","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1090869","title":"The Lord of the Rings: The Hunt for Gollum","release_date":"","studios":"Domain Entertainment; Middle-earth Enterprises; New Line Cinema; The Imaginarium; WingNut Films","networks":"","person_name":"Fran Walsh","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1090869","title":"The Lord of the Rings: The Hunt for Gollum","release_date":"","studios":"Domain Entertainment; Middle-earth Enterprises; New Line Cinema; The Imaginarium; WingNut Films","networks":"","person_name":"Peter Jackson","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1090869","title":"The Lord of the Rings: The Hunt for Gollum","release_date":"","studios":"Domain Entertainment; Middle-earth Enterprises; New Line Cinema; The Imaginarium; WingNut Films","networks":"","person_name":"Philippa Boyens","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1156621","title":"Teenage Mutant Ninja Turtles: Mutant Mayhem 2","release_date":"","studios":"Domain Entertainment; Nickelodeon Movies; Paramount Pictures; Point Grey Pictures","networks":"","person_name":"Jeff Rowe","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1156621","title":"Teenage Mutant Ninja Turtles: Mutant Mayhem 2","release_date":"","studios":"Domain Entertainment; Nickelodeon Movies; Paramount Pictures; Point Grey Pictures","networks":"","person_name":"Evan Goldberg","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1156621","title":"Teenage Mutant Ninja Turtles: Mutant Mayhem 2","release_date":"","studios":"Domain Entertainment; Nickelodeon Movies; Paramount Pictures; Point Grey Pictures","networks":"","person_name":"James Weaver","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1156621","title":"Teenage Mutant Ninja Turtles: Mutant Mayhem 2","release_date":"","studios":"Domain Entertainment; Nickelodeon Movies; Paramount Pictures; Point Grey Pictures","networks":"","person_name":"Ramsay McBean","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1156621","title":"Teenage Mutant Ninja Turtles: Mutant Mayhem 2","release_date":"","studios":"Domain Entertainment; Nickelodeon Movies; Paramount Pictures; Point Grey Pictures","networks":"","person_name":"Seth Rogen","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1227142","title":"Rakhi Sawant Ki Shaadi Mein","release_date":"","studios":"Dharma Productions; Mentor Disciple Entertainment","networks":"","person_name":"Khalid Mohammed","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1227142","title":"Rakhi Sawant Ki Shaadi Mein","release_date":"","studios":"Dharma Productions; Mentor Disciple Entertainment","networks":"","person_name":"Dani Sanchez-Lopez","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1227142","title":"Rakhi Sawant Ki Shaadi Mein","release_date":"","studios":"Dharma Productions; Mentor Disciple Entertainment","networks":"","person_name":"Armando Gutierrez","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1227142","title":"Rakhi Sawant Ki Shaadi Mein","release_date":"","studios":"Dharma Productions; Mentor Disciple Entertainment","networks":"","person_name":"Apoorva Mehta","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1227142","title":"Rakhi Sawant Ki Shaadi Mein","release_date":"","studios":"Dharma Productions; Mentor Disciple Entertainment","networks":"","person_name":"Hiroo Johar","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1227142","title":"Rakhi Sawant Ki Shaadi Mein","release_date":"","studios":"Dharma Productions; Mentor Disciple Entertainment","networks":"","person_name":"Karan Johar","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1227142","title":"Rakhi Sawant Ki Shaadi Mein","release_date":"","studios":"Dharma Productions; Mentor Disciple Entertainment","networks":"","person_name":"Shashank Khaitan","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1263022","title":"Get Lite","release_date":"","studios":"A Seed & Wings Production (US); Khalabo Ink Society; OFFBRND; Paramount Pictures","networks":"","person_name":"Teyana Taylor","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1263022","title":"Get Lite","release_date":"","studios":"A Seed & Wings Production (US); Khalabo Ink Society; OFFBRND; Paramount Pictures","networks":"","person_name":"Teyana Taylor","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1263022","title":"Get Lite","release_date":"","studios":"A Seed & Wings Production (US); Khalabo Ink Society; OFFBRND; Paramount Pictures","networks":"","person_name":"Anni Weisband","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1263022","title":"Get Lite","release_date":"","studios":"A Seed & Wings Production (US); Khalabo Ink Society; OFFBRND; Paramount Pictures","networks":"","person_name":"Bill Karesh","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1263022","title":"Get Lite","release_date":"","studios":"A Seed & Wings Production (US); Khalabo Ink Society; OFFBRND; Paramount Pictures","networks":"","person_name":"Kenya Barris","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1263022","title":"Get Lite","release_date":"","studios":"A Seed & Wings Production (US); Khalabo Ink Society; OFFBRND; Paramount Pictures","networks":"","person_name":"Robyn Simpson","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1263022","title":"Get Lite","release_date":"","studios":"A Seed & Wings Production (US); Khalabo Ink Society; OFFBRND; Paramount Pictures","networks":"","person_name":"Storm Reid","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Guy Nattiv","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Fabian Gamper","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Tudor Vladimir Panduru","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Sabine Hoffman","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Yuval Orr","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Andrew Karpen","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Bryan Meng","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Daniel Bekerman","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Jessica Lacy","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Jordan Hart","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Kent Sanderson","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Leonid Lebedev","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Neil Mathieson","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Rami Yasin","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Terence Chan","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Jeremy Kulyk","role":"Line Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Eddie Vaisman","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Guy Nattiv","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Jaime Ray Newman","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Julia Lebedev","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Oren Moverman","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Roy Lee","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","release_date":"","studios":"Image Nation Studios; New Native Pictures; Sight Unseen Pictures; Spooky Pictures; Team Thrives","networks":"","person_name":"Steven Schneider","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1377562","title":"\"Jazz in the City\"","release_date":"","studios":"Rhacotis Film Studio","networks":"","person_name":"Youssef Askar","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1377562","title":"\"Jazz in the City\"","release_date":"","studios":"Rhacotis Film Studio","networks":"","person_name":"Youssef Askar","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1377562","title":"\"Jazz in the City\"","release_date":"","studios":"Rhacotis Film Studio","networks":"","person_name":"Youssef Askar","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1377562","title":"\"Jazz in the City\"","release_date":"","studios":"Rhacotis Film Studio","networks":"","person_name":"Youssef Askar","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Kevin Bacon","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Kyra Sedgwick","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Mac Fisken","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Bryan Gaynor","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Arwen Elys Dayton","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Bonnie Schoenberg","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Chad Oliver","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Christian Sosa","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Damiano Tucci","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Dan Reardon","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Daniel Sheldon","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Garrett Patten","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Jaylen Moore","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Jiarui Guo","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Jon Wroblewski","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Jonathan Zepp","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Justin Nesbitt","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Karen Gregor","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Kyle Fox","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Lexie Beard","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Neil Parris","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Siena Oberman","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Sophia Banks","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Steven M. Schoenberg","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Tanner Beard","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Benjamin Fuqua","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Casey Durant","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Greg Lauritano","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"John H. Lang","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Kevin Bacon","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Kyra Sedgwick","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Rachel Douglas","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Russell Wayne Groves","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Sosie Bacon","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Travis Bacon","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","release_date":"","studios":"Dark Castle Entertainment; Filmopoly; Getaway Entertainment; Mixed Breed Films","networks":"","person_name":"Vince Jolivette","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1389379","title":"Ranabaali","release_date":"","studios":"Mythri Movie Makers; T-Series","networks":"","person_name":"Anurag Parvathaneni","role":"Co-Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1389379","title":"Ranabaali","release_date":"","studios":"Mythri Movie Makers; T-Series","networks":"","person_name":"Shiv Chanana","role":"Co-Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1389379","title":"Ranabaali","release_date":"","studios":"Mythri Movie Makers; T-Series","networks":"","person_name":"Rahul Sankrityan","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1389379","title":"Ranabaali","release_date":"","studios":"Mythri Movie Makers; T-Series","networks":"","person_name":"Nirav Shah","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1389379","title":"Ranabaali","release_date":"","studios":"Mythri Movie Makers; T-Series","networks":"","person_name":"Karthika Srinivas","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1389379","title":"Ranabaali","release_date":"","studios":"Mythri Movie Makers; T-Series","networks":"","person_name":"Chembolu Sai Aditya","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1389379","title":"Ranabaali","release_date":"","studios":"Mythri Movie Makers; T-Series","networks":"","person_name":"R. Chandrasekhar","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1389379","title":"Ranabaali","release_date":"","studios":"Mythri Movie Makers; T-Series","networks":"","person_name":"Naveen Yerneni","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1389379","title":"Ranabaali","release_date":"","studios":"Mythri Movie Makers; T-Series","networks":"","person_name":"Y. Ravi Shankar","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1396056","title":"Our Revolution","release_date":"","studios":"Agora Książka i Muzyka; Axi Immo; Instytut Kultury Miejskiej w Gdańsku; Mazowiecki Instytut Kultury; Next Film; TVN Warner Bros. Discovery; Visual Work Rebel Media; Wytwórnia Filmów Dokumentalnych i Fabularnych","networks":"","person_name":"Piotr Domalewski","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1396056","title":"Our Revolution","release_date":"","studios":"Agora Książka i Muzyka; Axi Immo; Instytut Kultury Miejskiej w Gdańsku; Mazowiecki Instytut Kultury; Next Film; TVN Warner Bros. Discovery; Visual Work Rebel Media; Wytwórnia Filmów Dokumentalnych i Fabularnych","networks":"","person_name":"Michał Sobociński","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1396056","title":"Our Revolution","release_date":"","studios":"Agora Książka i Muzyka; Axi Immo; Instytut Kultury Miejskiej w Gdańsku; Mazowiecki Instytut Kultury; Next Film; TVN Warner Bros. Discovery; Visual Work Rebel Media; Wytwórnia Filmów Dokumentalnych i Fabularnych","networks":"","person_name":"Agnieszka Glińska","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1396056","title":"Our Revolution","release_date":"","studios":"Agora Książka i Muzyka; Axi Immo; Instytut Kultury Miejskiej w Gdańsku; Mazowiecki Instytut Kultury; Next Film; TVN Warner Bros. Discovery; Visual Work Rebel Media; Wytwórnia Filmów Dokumentalnych i Fabularnych","networks":"","person_name":"Anna Orska-Olszewska","role":"Line Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1396056","title":"Our Revolution","release_date":"","studios":"Agora Książka i Muzyka; Axi Immo; Instytut Kultury Miejskiej w Gdańsku; Mazowiecki Instytut Kultury; Next Film; TVN Warner Bros. Discovery; Visual Work Rebel Media; Wytwórnia Filmów Dokumentalnych i Fabularnych","networks":"","person_name":"Robert Kijak","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1397390","title":"Enquanto o Céu Não Me Espera","release_date":"","studios":"","networks":"","person_name":"Christiane Garcia","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1405205","title":"The Riverbank","release_date":"","studios":"Gatopardo Filmes; Hubert Bals Fund; Moçambique Audiovisual; Poetik Film; Tama Filmproduktion; Vitrine Filmes","networks":"","person_name":"Christophe Lafont","role":"Associate Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1405205","title":"The Riverbank","release_date":"","studios":"Gatopardo Filmes; Hubert Bals Fund; Moçambique Audiovisual; Poetik Film; Tama Filmproduktion; Vitrine Filmes","networks":"","person_name":"Iván Eibusyc","role":"Associate Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1405205","title":"The Riverbank","release_date":"","studios":"Gatopardo Filmes; Hubert Bals Fund; Moçambique Audiovisual; Poetik Film; Tama Filmproduktion; Vitrine Filmes","networks":"","person_name":"Flavia Oertwig","role":"Co-Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1405205","title":"The Riverbank","release_date":"","studios":"Gatopardo Filmes; Hubert Bals Fund; Moçambique Audiovisual; Poetik Film; Tama Filmproduktion; Vitrine Filmes","networks":"","person_name":"Leticia Friedrich","role":"Co-Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1405205","title":"The Riverbank","release_date":"","studios":"Gatopardo Filmes; Hubert Bals Fund; Moçambique Audiovisual; Poetik Film; Tama Filmproduktion; Vitrine Filmes","networks":"","person_name":"Silvia Cruz","role":"Co-Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1405205","title":"The Riverbank","release_date":"","studios":"Gatopardo Filmes; Hubert Bals Fund; Moçambique Audiovisual; Poetik Film; Tama Filmproduktion; Vitrine Filmes","networks":"","person_name":"Enock Carvalho","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1405205","title":"The Riverbank","release_date":"","studios":"Gatopardo Filmes; Hubert Bals Fund; Moçambique Audiovisual; Poetik Film; Tama Filmproduktion; Vitrine Filmes","networks":"","person_name":"Matheus Farias","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1405205","title":"The Riverbank","release_date":"","studios":"Gatopardo Filmes; Hubert Bals Fund; Moçambique Audiovisual; Poetik Film; Tama Filmproduktion; Vitrine Filmes","networks":"","person_name":"Luciana Baseggio","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1405205","title":"The Riverbank","release_date":"","studios":"Gatopardo Filmes; Hubert Bals Fund; Moçambique Audiovisual; Poetik Film; Tama Filmproduktion; Vitrine Filmes","networks":"","person_name":"Matheus Farias","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1405205","title":"The Riverbank","release_date":"","studios":"Gatopardo Filmes; Hubert Bals Fund; Moçambique Audiovisual; Poetik Film; Tama Filmproduktion; Vitrine Filmes","networks":"","person_name":"Will Domingos","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1405205","title":"The Riverbank","release_date":"","studios":"Gatopardo Filmes; Hubert Bals Fund; Moçambique Audiovisual; Poetik Film; Tama Filmproduktion; Vitrine Filmes","networks":"","person_name":"Maurício Macêdo","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1405205","title":"The Riverbank","release_date":"","studios":"Gatopardo Filmes; Hubert Bals Fund; Moçambique Audiovisual; Poetik Film; Tama Filmproduktion; Vitrine Filmes","networks":"","person_name":"Enock Carvalho","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1405205","title":"The Riverbank","release_date":"","studios":"Gatopardo Filmes; Hubert Bals Fund; Moçambique Audiovisual; Poetik Film; Tama Filmproduktion; Vitrine Filmes","networks":"","person_name":"Matheus Farias","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1405205","title":"The Riverbank","release_date":"","studios":"Gatopardo Filmes; Hubert Bals Fund; Moçambique Audiovisual; Poetik Film; Tama Filmproduktion; Vitrine Filmes","networks":"","person_name":"Maurício Macêdo","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1417668","title":"Star Wars: Starfighter","release_date":"","studios":"21 Laps Entertainment; Lucasfilm Ltd.","networks":"","person_name":"Shawn Levy","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1417668","title":"Star Wars: Starfighter","release_date":"","studios":"21 Laps Entertainment; Lucasfilm Ltd.","networks":"","person_name":"Claudio Miranda","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1417668","title":"Star Wars: Starfighter","release_date":"","studios":"21 Laps Entertainment; Lucasfilm Ltd.","networks":"","person_name":"Adam Gerstel","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1417668","title":"Star Wars: Starfighter","release_date":"","studios":"21 Laps Entertainment; Lucasfilm Ltd.","networks":"","person_name":"Dean Zimmerman","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1417668","title":"Star Wars: Starfighter","release_date":"","studios":"21 Laps Entertainment; Lucasfilm Ltd.","networks":"","person_name":"Dan Levine","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1417668","title":"Star Wars: Starfighter","release_date":"","studios":"21 Laps Entertainment; Lucasfilm Ltd.","networks":"","person_name":"Josh McLaglen","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1417668","title":"Star Wars: Starfighter","release_date":"","studios":"21 Laps Entertainment; Lucasfilm Ltd.","networks":"","person_name":"Mary McLaglen","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1417668","title":"Star Wars: Starfighter","release_date":"","studios":"21 Laps Entertainment; Lucasfilm Ltd.","networks":"","person_name":"Ryan Gosling","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1417668","title":"Star Wars: Starfighter","release_date":"","studios":"21 Laps Entertainment; Lucasfilm Ltd.","networks":"","person_name":"Kathleen Kennedy","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1417668","title":"Star Wars: Starfighter","release_date":"","studios":"21 Laps Entertainment; Lucasfilm Ltd.","networks":"","person_name":"Shawn Levy","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1461519","title":"A Minecraft Movie Squared","release_date":"","studios":"Domain Entertainment; Legendary Pictures; Mojang Studios; On the Roam; Vertigo Entertainment; Warner Bros. Pictures","networks":"","person_name":"Jared Hess","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1461519","title":"A Minecraft Movie Squared","release_date":"","studios":"Domain Entertainment; Legendary Pictures; Mojang Studios; On the Roam; Vertigo Entertainment; Warner Bros. Pictures","networks":"","person_name":"Fabian Wagner","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1461519","title":"A Minecraft Movie Squared","release_date":"","studios":"Domain Entertainment; Legendary Pictures; Mojang Studios; On the Roam; Vertigo Entertainment; Warner Bros. Pictures","networks":"","person_name":"Brian Andrew Mendoza","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1461519","title":"A Minecraft Movie Squared","release_date":"","studios":"Domain Entertainment; Legendary Pictures; Mojang Studios; On the Roam; Vertigo Entertainment; Warner Bros. Pictures","networks":"","person_name":"Jay Ashenfelter","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1461519","title":"A Minecraft Movie Squared","release_date":"","studios":"Domain Entertainment; Legendary Pictures; Mojang Studios; On the Roam; Vertigo Entertainment; Warner Bros. Pictures","networks":"","person_name":"Jennifer Conroy","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1461519","title":"A Minecraft Movie Squared","release_date":"","studios":"Domain Entertainment; Legendary Pictures; Mojang Studios; On the Roam; Vertigo Entertainment; Warner Bros. Pictures","networks":"","person_name":"Jon Berg","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1461519","title":"A Minecraft Movie Squared","release_date":"","studios":"Domain Entertainment; Legendary Pictures; Mojang Studios; On the Roam; Vertigo Entertainment; Warner Bros. Pictures","networks":"","person_name":"Jon Spaihts","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1461519","title":"A Minecraft Movie Squared","release_date":"","studios":"Domain Entertainment; Legendary Pictures; Mojang Studios; On the Roam; Vertigo Entertainment; Warner Bros. Pictures","networks":"","person_name":"Cale Boyter","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1461519","title":"A Minecraft Movie Squared","release_date":"","studios":"Domain Entertainment; Legendary Pictures; Mojang Studios; On the Roam; Vertigo Entertainment; Warner Bros. Pictures","networks":"","person_name":"Eric McLeod","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1461519","title":"A Minecraft Movie Squared","release_date":"","studios":"Domain Entertainment; Legendary Pictures; Mojang Studios; On the Roam; Vertigo Entertainment; Warner Bros. Pictures","networks":"","person_name":"Jason Momoa","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1461519","title":"A Minecraft Movie Squared","release_date":"","studios":"Domain Entertainment; Legendary Pictures; Mojang Studios; On the Roam; Vertigo Entertainment; Warner Bros. Pictures","networks":"","person_name":"Jill Messick","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1461519","title":"A Minecraft Movie Squared","release_date":"","studios":"Domain Entertainment; Legendary Pictures; Mojang Studios; On the Roam; Vertigo Entertainment; Warner Bros. Pictures","networks":"","person_name":"Kayleen Walters","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1461519","title":"A Minecraft Movie Squared","release_date":"","studios":"Domain Entertainment; Legendary Pictures; Mojang Studios; On the Roam; Vertigo Entertainment; Warner Bros. Pictures","networks":"","person_name":"Mary Parent","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1461519","title":"A Minecraft Movie Squared","release_date":"","studios":"Domain Entertainment; Legendary Pictures; Mojang Studios; On the Roam; Vertigo Entertainment; Warner Bros. Pictures","networks":"","person_name":"Roy Lee","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1461519","title":"A Minecraft Movie Squared","release_date":"","studios":"Domain Entertainment; Legendary Pictures; Mojang Studios; On the Roam; Vertigo Entertainment; Warner Bros. Pictures","networks":"","person_name":"Torfi Frans Ólafsson","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1461519","title":"A Minecraft Movie Squared","release_date":"","studios":"Domain Entertainment; Legendary Pictures; Mojang Studios; On the Roam; Vertigo Entertainment; Warner Bros. Pictures","networks":"","person_name":"Vu Bui","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1469522","title":"Álibi","release_date":"","studios":"Imagem Filmes","networks":"","person_name":"Felipe Joffily","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1469522","title":"Álibi","release_date":"","studios":"Imagem Filmes","networks":"","person_name":"Marcelo Brasil","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1469522","title":"Álibi","release_date":"","studios":"Imagem Filmes","networks":"","person_name":"Felipe Joffily","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1469522","title":"Álibi","release_date":"","studios":"Imagem Filmes","networks":"","person_name":"Maurício Farias","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1469522","title":"Álibi","release_date":"","studios":"Imagem Filmes","networks":"","person_name":"Tatiana Poggi","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1478893","title":"You’ve Got Mail","release_date":"","studios":"Just Now! Studios; Sennott Brothers Productions; Sennott-Bates Productions","networks":"","person_name":"Declan Sennott","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1478893","title":"You’ve Got Mail","release_date":"","studios":"Just Now! Studios; Sennott Brothers Productions; Sennott-Bates Productions","networks":"","person_name":"Declan Sennott","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1478893","title":"You’ve Got Mail","release_date":"","studios":"Just Now! Studios; Sennott Brothers Productions; Sennott-Bates Productions","networks":"","person_name":"Max Sennott","role":"Line Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1478893","title":"You’ve Got Mail","release_date":"","studios":"Just Now! Studios; Sennott Brothers Productions; Sennott-Bates Productions","networks":"","person_name":"Michael Bates Jr.","role":"Line Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1478901","title":"Red Razor On Soft Skin","release_date":"","studios":"Dust Wave; PHANTASMAGORIA","networks":"","person_name":"Luca Silver","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1478901","title":"Red Razor On Soft Skin","release_date":"","studios":"Dust Wave; PHANTASMAGORIA","networks":"","person_name":"Mohammad \"Mango\" Shaikh","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1478901","title":"Red Razor On Soft Skin","release_date":"","studios":"Dust Wave; PHANTASMAGORIA","networks":"","person_name":"Luca Silver","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1478901","title":"Red Razor On Soft Skin","release_date":"","studios":"Dust Wave; PHANTASMAGORIA","networks":"","person_name":"Alonso Indacochea","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1478901","title":"Red Razor On Soft Skin","release_date":"","studios":"Dust Wave; PHANTASMAGORIA","networks":"","person_name":"Luca Silver","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1478901","title":"Red Razor On Soft Skin","release_date":"","studios":"Dust Wave; PHANTASMAGORIA","networks":"","person_name":"Shelley Holt","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1480655","title":"Chercheurs","release_date":"","studios":"Auvergne-Rhône-Alpes Cinéma; Beside Productions; Delante Productions; France 3 Cinéma; Melocoton Films","networks":"","person_name":"Aurélien Peilloux","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1480655","title":"Chercheurs","release_date":"","studios":"Auvergne-Rhône-Alpes Cinéma; Beside Productions; Delante Productions; France 3 Cinéma; Melocoton Films","networks":"","person_name":"Jeanne Lapoirie","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1480655","title":"Chercheurs","release_date":"","studios":"Auvergne-Rhône-Alpes Cinéma; Beside Productions; Delante Productions; France 3 Cinéma; Melocoton Films","networks":"","person_name":"Clémence Diard","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1480655","title":"Chercheurs","release_date":"","studios":"Auvergne-Rhône-Alpes Cinéma; Beside Productions; Delante Productions; France 3 Cinéma; Melocoton Films","networks":"","person_name":"Caroline Adrian","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1480655","title":"Chercheurs","release_date":"","studios":"Auvergne-Rhône-Alpes Cinéma; Beside Productions; Delante Productions; France 3 Cinéma; Melocoton Films","networks":"","person_name":"Hélène Mitjavile","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1520395","title":"Mei Mei","release_date":"","studios":"","networks":"","person_name":"Su Yu-chun","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1520395","title":"Mei Mei","release_date":"","studios":"","networks":"","person_name":"Mayumi Amano","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1529692","title":"For Better or Worse","release_date":"","studios":"","networks":"","person_name":"Marina Qin","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1553952","title":"Catechesis","release_date":"","studios":"","networks":"","person_name":"Carter Haskins","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1553952","title":"Catechesis","release_date":"","studios":"","networks":"","person_name":"Erin Carter","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1553952","title":"Catechesis","release_date":"","studios":"","networks":"","person_name":"Carter Haskins","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1553952","title":"Catechesis","release_date":"","studios":"","networks":"","person_name":"Carter Haskins","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1553952","title":"Catechesis","release_date":"","studios":"","networks":"","person_name":"Erin Carter","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1570651","title":"House Party","release_date":"","studios":"Milk Deficiency","networks":"","person_name":"Robert \"Bobby\" McGowan","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1570651","title":"House Party","release_date":"","studios":"Milk Deficiency","networks":"","person_name":"James L. Ferris","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1570651","title":"House Party","release_date":"","studios":"Milk Deficiency","networks":"","person_name":"Robert \"Bobby\" McGowan","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1571904","title":"Die Jahre mit dir","release_date":"","studios":"Komplizen Film; Warner Bros. Film Productions Germany","networks":"","person_name":"Caroline Link","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1572400","title":"Shiver","release_date":"","studios":"Embrace; Marv; Warner Bros. Pictures","networks":"","person_name":"Tim Miller","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1572400","title":"Shiver","release_date":"","studios":"Embrace; Marv; Warner Bros. Pictures","networks":"","person_name":"D. Scott Lumpkin","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1572400","title":"Shiver","release_date":"","studios":"Embrace; Marv; Warner Bros. Pictures","networks":"","person_name":"Aaron Ryder","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1572400","title":"Shiver","release_date":"","studios":"Embrace; Marv; Warner Bros. Pictures","networks":"","person_name":"John Zaozirny","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1572400","title":"Shiver","release_date":"","studios":"Embrace; Marv; Warner Bros. Pictures","networks":"","person_name":"Matthew Vaughn","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1575999","title":"Some Precious Memories","release_date":"","studios":"GAFG Studio","networks":"","person_name":"Kerim Furkan Albayrak","role":"Co-Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1575999","title":"Some Precious Memories","release_date":"","studios":"GAFG Studio","networks":"","person_name":"Yusuf Kemal Kılkış","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1575999","title":"Some Precious Memories","release_date":"","studios":"GAFG Studio","networks":"","person_name":"Yusuf Kemal Kılkış","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1575999","title":"Some Precious Memories","release_date":"","studios":"GAFG Studio","networks":"","person_name":"Yusuf Kemal Kılkış","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1575999","title":"Some Precious Memories","release_date":"","studios":"GAFG Studio","networks":"","person_name":"Ali Osman Kırıkoğlu","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1575999","title":"Some Precious Memories","release_date":"","studios":"GAFG Studio","networks":"","person_name":"Görkem Kocabaş","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1575999","title":"Some Precious Memories","release_date":"","studios":"GAFG Studio","networks":"","person_name":"Murat Kılkış","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1575999","title":"Some Precious Memories","release_date":"","studios":"GAFG Studio","networks":"","person_name":"Nuray Kılkış","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1575999","title":"Some Precious Memories","release_date":"","studios":"GAFG Studio","networks":"","person_name":"Yusuf Kemal Kılkış","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1577061","title":"Cássia - O Filme","release_date":"","studios":"Diadorim Ideias; H2O Films; Migdal Filmes","networks":"","person_name":"Diego Freitas","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1583234","title":"Rattakus","release_date":"","studios":"","networks":"","person_name":"Jack Vincent","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1583234","title":"Rattakus","release_date":"","studios":"","networks":"","person_name":"Michael Isayev","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1583234","title":"Rattakus","release_date":"","studios":"","networks":"","person_name":"Michael Isayev","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1588353","title":"Scrying Session #2","release_date":"","studios":"","networks":"","person_name":"Daniel Zander","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1610153","title":"Kacau","release_date":"","studios":"Astro Shaw; Buku Fixi; Cineworks; Le Mediator Studio","networks":"","person_name":"Muzzamer Rahman","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1610153","title":"Kacau","release_date":"","studios":"Astro Shaw; Buku Fixi; Cineworks; Le Mediator Studio","networks":"","person_name":"Hafiz Rashid","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1610153","title":"Kacau","release_date":"","studios":"Astro Shaw; Buku Fixi; Cineworks; Le Mediator Studio","networks":"","person_name":"Ariff Aiman Azahar","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1610153","title":"Kacau","release_date":"","studios":"Astro Shaw; Buku Fixi; Cineworks; Le Mediator Studio","networks":"","person_name":"Muzzamer Rahman","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1617050","title":"Guido","release_date":"","studios":"Camisa Listrada; Domine Films","networks":"","person_name":"Jayme Monjardim","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1617050","title":"Guido","release_date":"","studios":"Camisa Listrada; Domine Films","networks":"","person_name":"Suzana Castelo","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1618609","title":"Joey&Fray","release_date":"","studios":"Wenus Entertainment","networks":"","person_name":"Ieuan Evans","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1618609","title":"Joey&Fray","release_date":"","studios":"Wenus Entertainment","networks":"","person_name":"Ieuan Evans","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1618609","title":"Joey&Fray","release_date":"","studios":"Wenus Entertainment","networks":"","person_name":"ThatAppleGuy","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1623944","title":"Applause","release_date":"","studios":"Independent House of Film","networks":"","person_name":"Malcolm Gari Love Owens","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1623944","title":"Applause","release_date":"","studios":"Independent House of Film","networks":"","person_name":"Tristen Moles","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1623944","title":"Applause","release_date":"","studios":"Independent House of Film","networks":"","person_name":"Loretta Love","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1623944","title":"Applause","release_date":"","studios":"Independent House of Film","networks":"","person_name":"Malcolm Gari Love Owens","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1623944","title":"Applause","release_date":"","studios":"Independent House of Film","networks":"","person_name":"Tristen Moles","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1625365","title":"Frankie","release_date":"","studios":"Leonine Studios; Wiedemann & Berg Film","networks":"","person_name":"Philipp Stölzl","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1625365","title":"Frankie","release_date":"","studios":"Leonine Studios; Wiedemann & Berg Film","networks":"","person_name":"Felix Cramer","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1625365","title":"Frankie","release_date":"","studios":"Leonine Studios; Wiedemann & Berg Film","networks":"","person_name":"Ismael Feichtl","role":"Line Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1632329","title":"Die drei ??? – Nacht in Angst","release_date":"","studios":"Wiedemann & Berg Film","networks":"","person_name":"Tim Dünschede","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1632329","title":"Die drei ??? – Nacht in Angst","release_date":"","studios":"Wiedemann & Berg Film","networks":"","person_name":"Holger Jungnickel","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1648283","title":"Overdrive","release_date":"","studios":"WAHAJ STUDIOS","networks":"","person_name":"Qasim Sabba","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1648283","title":"Overdrive","release_date":"","studios":"WAHAJ STUDIOS","networks":"","person_name":"Qasim Sabba","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1648283","title":"Overdrive","release_date":"","studios":"WAHAJ STUDIOS","networks":"","person_name":"Ali Ahmed","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1651461","title":"Untitled Daniels Event Film","release_date":"","studios":"Playgrounds; Universal Pictures","networks":"","person_name":"Daniel Kwan","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1651461","title":"Untitled Daniels Event Film","release_date":"","studios":"Playgrounds; Universal Pictures","networks":"","person_name":"Daniel Scheinert","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1651461","title":"Untitled Daniels Event Film","release_date":"","studios":"Playgrounds; Universal Pictures","networks":"","person_name":"Daniel Kwan","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1651461","title":"Untitled Daniels Event Film","release_date":"","studios":"Playgrounds; Universal Pictures","networks":"","person_name":"Daniel Scheinert","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1651461","title":"Untitled Daniels Event Film","release_date":"","studios":"Playgrounds; Universal Pictures","networks":"","person_name":"Jonathan Wang","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1653809","title":"Anger Training","release_date":"","studios":"Dudka Films","networks":"","person_name":"Vitaly Dudka","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1653809","title":"Anger Training","release_date":"","studios":"Dudka Films","networks":"","person_name":"Roxana Sankina","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1653809","title":"Anger Training","release_date":"","studios":"Dudka Films","networks":"","person_name":"Vladimir Permyakov","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1658368","title":"UNBROKEN: The Untold Story of Shen Yun","release_date":"","studios":"","networks":"","person_name":"Kay Rubacek","role":"Associate Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1658368","title":"UNBROKEN: The Untold Story of Shen Yun","release_date":"","studios":"","networks":"","person_name":"Paulio Shakespeare","role":"Associate Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1658368","title":"UNBROKEN: The Untold Story of Shen Yun","release_date":"","studios":"","networks":"","person_name":"Fiona Young","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1658368","title":"UNBROKEN: The Untold Story of Shen Yun","release_date":"","studios":"","networks":"","person_name":"Fiona Young","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1658368","title":"UNBROKEN: The Untold Story of Shen Yun","release_date":"","studios":"","networks":"","person_name":"Jenna Zhang","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1658368","title":"UNBROKEN: The Untold Story of Shen Yun","release_date":"","studios":"","networks":"","person_name":"Kuting Feng","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1658368","title":"UNBROKEN: The Untold Story of Shen Yun","release_date":"","studios":"","networks":"","person_name":"Penny Zhou","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1658368","title":"UNBROKEN: The Untold Story of Shen Yun","release_date":"","studios":"","networks":"","person_name":"Steven Lance","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1658368","title":"UNBROKEN: The Untold Story of Shen Yun","release_date":"","studios":"","networks":"","person_name":"Penny Zhou","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1658611","title":"The Comebacker","release_date":"","studios":"Columbia Pictures; Defiant By Nature; Playtone","networks":"","person_name":"Marielle Heller","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1658611","title":"The Comebacker","release_date":"","studios":"Columbia Pictures; Defiant By Nature; Playtone","networks":"","person_name":"Charles Miller","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1658611","title":"The Comebacker","release_date":"","studios":"Columbia Pictures; Defiant By Nature; Playtone","networks":"","person_name":"Gary Goetzman","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1658611","title":"The Comebacker","release_date":"","studios":"Columbia Pictures; Defiant By Nature; Playtone","networks":"","person_name":"Leah Holzer","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1658611","title":"The Comebacker","release_date":"","studios":"Columbia Pictures; Defiant By Nature; Playtone","networks":"","person_name":"Marielle Heller","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1658611","title":"The Comebacker","release_date":"","studios":"Columbia Pictures; Defiant By Nature; Playtone","networks":"","person_name":"Tom Hanks","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1659499","title":"Nana","release_date":"","studios":"Beside Productions; France 2 Cinéma; Marvelous Productions; N9ne Studio; Noname Films; Prod Lab","networks":"","person_name":"Olivier Dahan","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1659499","title":"Nana","release_date":"","studios":"Beside Productions; France 2 Cinéma; Marvelous Productions; N9ne Studio; Noname Films; Prod Lab","networks":"","person_name":"Benoît Debie","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1659499","title":"Nana","release_date":"","studios":"Beside Productions; France 2 Cinéma; Marvelous Productions; N9ne Studio; Noname Films; Prod Lab","networks":"","person_name":"Arthur Cohen","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1659499","title":"Nana","release_date":"","studios":"Beside Productions; France 2 Cinéma; Marvelous Productions; N9ne Studio; Noname Films; Prod Lab","networks":"","person_name":"Romain Le Grand","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1659499","title":"Nana","release_date":"","studios":"Beside Productions; France 2 Cinéma; Marvelous Productions; N9ne Studio; Noname Films; Prod Lab","networks":"","person_name":"Vivien Aslanian","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1673399","title":"Mật Mã Đông Dương","release_date":"","studios":"Điện Ảnh Công An Nhân Dân","networks":"","person_name":"Trần Ka My","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1677744","title":"Windstärke 17","release_date":"","studios":"BerghausWöbke Filmproduktion","networks":"","person_name":"Mia Maariel Meyer","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1681625","title":"Offline: Some Pranks Are Serious","release_date":"","studios":"Stage 17 Pictures","networks":"","person_name":"Niclas Schmidt","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1681625","title":"Offline: Some Pranks Are Serious","release_date":"","studios":"Stage 17 Pictures","networks":"","person_name":"Niclas Schmidt","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1695819","title":"A Royal Stables Christmas","release_date":"","studios":"Brain Power Studio","networks":"","person_name":"Marco Deufemia","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1695819","title":"A Royal Stables Christmas","release_date":"","studios":"Brain Power Studio","networks":"","person_name":"Blake Gordey","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1695819","title":"A Royal Stables Christmas","release_date":"","studios":"Brain Power Studio","networks":"","person_name":"Ramsha Nasir","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1695819","title":"A Royal Stables Christmas","release_date":"","studios":"Brain Power Studio","networks":"","person_name":"Beth Stevenson","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1695819","title":"A Royal Stables Christmas","release_date":"","studios":"Brain Power Studio","networks":"","person_name":"Nancy Yeaman","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1695819","title":"A Royal Stables Christmas","release_date":"","studios":"Brain Power Studio","networks":"","person_name":"Stan Hum","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1695819","title":"A Royal Stables Christmas","release_date":"","studios":"Brain Power Studio","networks":"","person_name":"Donald Teuma-Castelletti","role":"Line Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1695819","title":"A Royal Stables Christmas","release_date":"","studios":"Brain Power Studio","networks":"","person_name":"Jessica Reis","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1696081","title":"Moral","release_date":"","studios":"JN Pictures; NESA Cinema","networks":"","person_name":"Joshua Najera","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1696081","title":"Moral","release_date":"","studios":"JN Pictures; NESA Cinema","networks":"","person_name":"Joshua Najera","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1696081","title":"Moral","release_date":"","studios":"JN Pictures; NESA Cinema","networks":"","person_name":"Shauna Villarreal","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1696081","title":"Moral","release_date":"","studios":"JN Pictures; NESA Cinema","networks":"","person_name":"Fernando Najera","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1696081","title":"Moral","release_date":"","studios":"JN Pictures; NESA Cinema","networks":"","person_name":"Joshua Najera","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1696081","title":"Moral","release_date":"","studios":"JN Pictures; NESA Cinema","networks":"","person_name":"Milena Najera","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1696391","title":"Il Cuore Rubato se ami muori","release_date":"","studios":"Cinematografica light service; Cineway Distribution; Dreamline Pictures; Human Film  International; Terik Film Productions","networks":"","person_name":"Alessandra Carlesi","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1696391","title":"Il Cuore Rubato se ami muori","release_date":"","studios":"Cinematografica light service; Cineway Distribution; Dreamline Pictures; Human Film  International; Terik Film Productions","networks":"","person_name":"Scott J. Mckenzie","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1696391","title":"Il Cuore Rubato se ami muori","release_date":"","studios":"Cinematografica light service; Cineway Distribution; Dreamline Pictures; Human Film  International; Terik Film Productions","networks":"","person_name":"Sean Aroon Atkinson","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1708611","title":"Starlight & You","release_date":"","studios":"","networks":"","person_name":"Lilia A'Hearn","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1720175","title":"La Violinista","release_date":"","studios":"","networks":"","person_name":"Christopher Ocegueda","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1720175","title":"La Violinista","release_date":"","studios":"","networks":"","person_name":"Olivia Croslin","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1720175","title":"La Violinista","release_date":"","studios":"","networks":"","person_name":"Carlos A. Garbo","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1723919","title":"Desencuentro 2","release_date":"","studios":"Visionary Brothers Production","networks":"","person_name":"Iker Fernando Hernandez Arriola","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1727511","title":"O Que é Demais Nunca é o Bastante","release_date":"","studios":"Downtown Filmes; Globo Filmes; Tambellini Filmes","networks":"","person_name":"Mauro Mendonça Filho","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1727511","title":"O Que é Demais Nunca é o Bastante","release_date":"","studios":"Downtown Filmes; Globo Filmes; Tambellini Filmes","networks":"","person_name":"Flávio R. Tambellini","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1731801","title":"Boys for Life","release_date":"","studios":"Almost Friday Media; Paramount Primal","networks":"","person_name":"Tyler Falbo","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1731801","title":"Boys for Life","release_date":"","studios":"Almost Friday Media; Paramount Primal","networks":"","person_name":"Galen Core","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1731801","title":"Boys for Life","release_date":"","studios":"Almost Friday Media; Paramount Primal","networks":"","person_name":"Tyler Falbo","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1740088","title":"Sins of Kujo","release_date":"","studios":"TBS Sparkle","networks":"","person_name":"Nobuhiro Doi","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1740198","title":"JĀTI","release_date":"","studios":"Films Make Change; Kinostreet","networks":"","person_name":"Sarthwik","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1740198","title":"JĀTI","release_date":"","studios":"Films Make Change; Kinostreet","networks":"","person_name":"Sachin Dheeraj","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1740198","title":"JĀTI","release_date":"","studios":"Films Make Change; Kinostreet","networks":"","person_name":"Sarthwik","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1740198","title":"JĀTI","release_date":"","studios":"Films Make Change; Kinostreet","networks":"","person_name":"Mark Ragunton","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1740198","title":"JĀTI","release_date":"","studios":"Films Make Change; Kinostreet","networks":"","person_name":"Sarthwik","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1754399","title":"Final DOOM: End of an Era","release_date":"","studios":"Man Of Berrys LTD","networks":"","person_name":"Cooper Berryman","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1754399","title":"Final DOOM: End of an Era","release_date":"","studios":"Man Of Berrys LTD","networks":"","person_name":"Cooper Berryman","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1755624","title":"Sleepover","release_date":"","studios":"Blumhouse Atomic Monster; Cinescape Entertainment; Universal Pictures","networks":"","person_name":"Jacob Chase","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1755624","title":"Sleepover","release_date":"","studios":"Blumhouse Atomic Monster; Cinescape Entertainment; Universal Pictures","networks":"","person_name":"Beatriz Sequeira","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1755624","title":"Sleepover","release_date":"","studios":"Blumhouse Atomic Monster; Cinescape Entertainment; Universal Pictures","networks":"","person_name":"Bryce McGuire","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1755624","title":"Sleepover","release_date":"","studios":"Blumhouse Atomic Monster; Cinescape Entertainment; Universal Pictures","networks":"","person_name":"Jacob Chase","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1755624","title":"Sleepover","release_date":"","studios":"Blumhouse Atomic Monster; Cinescape Entertainment; Universal Pictures","networks":"","person_name":"Jason Blum","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1755940","title":"L'Agence","release_date":"","studios":"DCA - Dark2light Collectif Audiovisuel","networks":"","person_name":"lionel truffier","role":"Co-Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1755940","title":"L'Agence","release_date":"","studios":"DCA - Dark2light Collectif Audiovisuel","networks":"","person_name":"Sabrina Boufaid","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1755940","title":"L'Agence","release_date":"","studios":"DCA - Dark2light Collectif Audiovisuel","networks":"","person_name":"Myriam Boufaid","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1755940","title":"L'Agence","release_date":"","studios":"DCA - Dark2light Collectif Audiovisuel","networks":"","person_name":"Samia Boufaid","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1755940","title":"L'Agence","release_date":"","studios":"DCA - Dark2light Collectif Audiovisuel","networks":"","person_name":"Bénédicte Munné","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1756070","title":"The Death Phone","release_date":"","studios":"","networks":"","person_name":"Sujith Rajendiran","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1761108","title":"Pit Of Bones 5","release_date":"","studios":"Film Crew9","networks":"","person_name":"Boston Oliver","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1761108","title":"Pit Of Bones 5","release_date":"","studios":"Film Crew9","networks":"","person_name":"Boston Oliver","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1763929","title":"Deathbed","release_date":"","studios":"Creature Weature Productions","networks":"","person_name":"CW","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1763929","title":"Deathbed","release_date":"","studios":"Creature Weature Productions","networks":"","person_name":"CW","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1770968","title":"The Lost Land","release_date":"","studios":"Cunamis Films; Lithuanian Academy of Music and Theatre; National Film School KIMO","networks":"","person_name":"Veronika Tamulionytė","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1770968","title":"The Lost Land","release_date":"","studios":"Cunamis Films; Lithuanian Academy of Music and Theatre; National Film School KIMO","networks":"","person_name":"Petras Skukauskas","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1770968","title":"The Lost Land","release_date":"","studios":"Cunamis Films; Lithuanian Academy of Music and Theatre; National Film School KIMO","networks":"","person_name":"Valerij Kozič","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1770968","title":"The Lost Land","release_date":"","studios":"Cunamis Films; Lithuanian Academy of Music and Theatre; National Film School KIMO","networks":"","person_name":"Audinga Kučinskaitė","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1770968","title":"The Lost Land","release_date":"","studios":"Cunamis Films; Lithuanian Academy of Music and Theatre; National Film School KIMO","networks":"","person_name":"Veronika Tamulionytė","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1770968","title":"The Lost Land","release_date":"","studios":"Cunamis Films; Lithuanian Academy of Music and Theatre; National Film School KIMO","networks":"","person_name":"Vaida Gudelytė","role":"Production Designer","department":"Production"},{"media_type":"movie","tmdb_id":"1771370","title":"Even If It's a Film","release_date":"","studios":"","networks":"","person_name":"Abhijit Chowdhury","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1771506","title":"The Closed Book","release_date":"","studios":"SF Studios","networks":"","person_name":"Charlotte Sieling","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1771506","title":"The Closed Book","release_date":"","studios":"SF Studios","networks":"","person_name":"Lars Bredo Rahbek","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1771506","title":"The Closed Book","release_date":"","studios":"SF Studios","networks":"","person_name":"Mette Marie Munch-Petersen","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1779313","title":"Backwoods","release_date":"","studios":"","networks":"","person_name":"Edgar Agiyan","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1779313","title":"Backwoods","release_date":"","studios":"","networks":"","person_name":"Edgar Agiyan","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1783188","title":"Fruits of Our Labor","release_date":"","studios":"","networks":"","person_name":"Taylor Deville","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1783195","title":"The Great White Wolf","release_date":"","studios":"","networks":"","person_name":"Zac Cino","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1783208","title":"The Man I Love","release_date":"","studios":"","networks":"","person_name":"Kai Tan","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1783208","title":"The Man I Love","release_date":"","studios":"","networks":"","person_name":"Jeff Van Gerwen","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1783208","title":"The Man I Love","release_date":"","studios":"","networks":"","person_name":"Jeff Van Gerwen","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1783208","title":"The Man I Love","release_date":"","studios":"","networks":"","person_name":"Jeff Van Gerwen","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1783208","title":"The Man I Love","release_date":"","studios":"","networks":"","person_name":"Kai Tan","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1783208","title":"The Man I Love","release_date":"","studios":"","networks":"","person_name":"Stevie Cavalier","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1783438","title":"River's Dawn","release_date":"","studios":"","networks":"","person_name":"Abigail Owers","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1783438","title":"River's Dawn","release_date":"","studios":"","networks":"","person_name":"Hannah Owers","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1783438","title":"River's Dawn","release_date":"","studios":"","networks":"","person_name":"Zander Mapes","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1787438","title":"The Wetland","release_date":"","studios":"","networks":"","person_name":"Mat Hay","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1787438","title":"The Wetland","release_date":"","studios":"","networks":"","person_name":"Gabriela Mercado","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1787438","title":"The Wetland","release_date":"","studios":"","networks":"","person_name":"Mat Hay","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1787478","title":"Crunch Point: Hunger and Hardship in Food Bank Britain","release_date":"","studios":"","networks":"","person_name":"William Taylor","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1788052","title":"First, Do No Harm","release_date":"","studios":"","networks":"","person_name":"Anna Wowra","role":"Co-Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1788052","title":"First, Do No Harm","release_date":"","studios":"","networks":"","person_name":"Jan Syruček","role":"Co-Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1788052","title":"First, Do No Harm","release_date":"","studios":"","networks":"","person_name":"Kateřina Kunčická","role":"Co-Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1788052","title":"First, Do No Harm","release_date":"","studios":"","networks":"","person_name":"Lukáš Moudrý","role":"Co-Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1788052","title":"First, Do No Harm","release_date":"","studios":"","networks":"","person_name":"Markéta Pášmová","role":"Co-Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1788052","title":"First, Do No Harm","release_date":"","studios":"","networks":"","person_name":"Tomáš Šimon","role":"Co-Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1788052","title":"First, Do No Harm","release_date":"","studios":"","networks":"","person_name":"Anna Wowra","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1788052","title":"First, Do No Harm","release_date":"","studios":"","networks":"","person_name":"Kristýna Kůlová","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"1788052","title":"First, Do No Harm","release_date":"","studios":"","networks":"","person_name":"Katarzyna Orzechowska","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1788052","title":"First, Do No Harm","release_date":"","studios":"","networks":"","person_name":"Anna Horáková","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1788052","title":"First, Do No Harm","release_date":"","studios":"","networks":"","person_name":"Lukáš Procházka","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1792084","title":"Wild Oranges and White Flowers","release_date":"","studios":"","networks":"","person_name":"Habib Galai","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1794010","title":"Fuksas - Da tutta la vita","release_date":"","studios":"","networks":"","person_name":"Elisa Fuksas","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1796080","title":"A Gentle Apocalypse","release_date":"","studios":"","networks":"","person_name":"SOM","role":"Associate Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1796080","title":"A Gentle Apocalypse","release_date":"","studios":"","networks":"","person_name":"Bella Echeverri","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1796080","title":"A Gentle Apocalypse","release_date":"","studios":"","networks":"","person_name":"Lottie Sicilia","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"1796080","title":"A Gentle Apocalypse","release_date":"","studios":"","networks":"","person_name":"Isabelle Fauchet","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1796080","title":"A Gentle Apocalypse","release_date":"","studios":"","networks":"","person_name":"Wynnie Chong","role":"Executive Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1796080","title":"A Gentle Apocalypse","release_date":"","studios":"","networks":"","person_name":"Bella Echeverri","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"1796080","title":"A Gentle Apocalypse","release_date":"","studios":"","networks":"","person_name":"Alouette Hill","role":"Production Designer","department":"Production"},{"media_type":"movie","tmdb_id":"1797155","title":"Take It Back","release_date":"","studios":"","networks":"","person_name":"Gabriel Devin","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1797423","title":"DISPLACED short film","release_date":"","studios":"","networks":"","person_name":"Syahmie Danish","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"1798382","title":"Homecoming Shenanigans","release_date":"","studios":"","networks":"","person_name":"Sanelle Sibanda","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"532652","title":"The Resurrection of the Christ: Part One","release_date":"","studios":"Icon Productions; Lionsgate","networks":"","person_name":"Mel Gibson","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"532652","title":"The Resurrection of the Christ: Part One","release_date":"","studios":"Icon Productions; Lionsgate","networks":"","person_name":"Robrecht Heyvaert","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"532652","title":"The Resurrection of the Christ: Part One","release_date":"","studios":"Icon Productions; Lionsgate","networks":"","person_name":"Bruce Davey","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"532652","title":"The Resurrection of the Christ: Part One","release_date":"","studios":"Icon Productions; Lionsgate","networks":"","person_name":"Mel Gibson","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"556682","title":"F.A.S.T.","release_date":"","studios":"Bosque Ranch Productions; Heyday Films; Warner Bros. Pictures","networks":"","person_name":"Ben Richardson","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"556682","title":"F.A.S.T.","release_date":"","studios":"Bosque Ranch Productions; Heyday Films; Warner Bros. Pictures","networks":"","person_name":"Corrin Hodgson","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"556682","title":"F.A.S.T.","release_date":"","studios":"Bosque Ranch Productions; Heyday Films; Warner Bros. Pictures","networks":"","person_name":"David Heyman","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"556682","title":"F.A.S.T.","release_date":"","studios":"Bosque Ranch Productions; Heyday Films; Warner Bros. Pictures","networks":"","person_name":"Jeffrey Clifford","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"556682","title":"F.A.S.T.","release_date":"","studios":"Bosque Ranch Productions; Heyday Films; Warner Bros. Pictures","networks":"","person_name":"Jenny Wood","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"556682","title":"F.A.S.T.","release_date":"","studios":"Bosque Ranch Productions; Heyday Films; Warner Bros. Pictures","networks":"","person_name":"Taylor Sheridan","role":"Producer","department":"Production"},{"media_type":"movie","tmdb_id":"924373","title":"SPECIOUS","release_date":"","studios":"Raeon Films","networks":"","person_name":"Raeon George","role":"Director","department":"Directing"},{"media_type":"movie","tmdb_id":"924373","title":"SPECIOUS","release_date":"","studios":"Raeon Films","networks":"","person_name":"Gabriel Mas","role":"Director of Photography","department":"Camera"},{"media_type":"movie","tmdb_id":"924373","title":"SPECIOUS","release_date":"","studios":"Raeon Films","networks":"","person_name":"Raeon George","role":"Editor","department":"Editing"},{"media_type":"movie","tmdb_id":"924373","title":"SPECIOUS","release_date":"","studios":"Raeon Films","networks":"","person_name":"Raeon George","role":"Producer","department":"Production"},{"media_type":"tv","tmdb_id":"204084","title":"Dreamland","release_date":"2026-10-17","studios":"ADN; Crunchyroll; Ellipsanime Productions; La Chouette Compagnie","networks":"ADN; Crunchyroll","person_name":"Reno Lemaire","role":"Creator","department":"Writing"},{"media_type":"tv","tmdb_id":"204084","title":"Dreamland","release_date":"2026-10-17","studios":"ADN; Crunchyroll; Ellipsanime Productions; La Chouette Compagnie","networks":"ADN; Crunchyroll","person_name":"Joanna Celse","role":"Director","department":"Directing"},{"media_type":"tv","tmdb_id":"204084","title":"Dreamland","release_date":"2026-10-17","studios":"ADN; Crunchyroll; Ellipsanime Productions; La Chouette Compagnie","networks":"ADN; Crunchyroll","person_name":"Juan Pablo Machado","role":"Director","department":"Directing"},{"media_type":"tv","tmdb_id":"274395","title":"The Land","release_date":"2027-02-15","studios":"20th Television; Rhode Island Ave. Productions; Skydance Sports","networks":"Hulu","person_name":"Yasmin Almanaseer","role":"Co-Producer","department":"Production"},{"media_type":"tv","tmdb_id":"274395","title":"The Land","release_date":"2027-02-15","studios":"20th Television; Rhode Island Ave. Productions; Skydance Sports","networks":"Hulu","person_name":"Dan Fogelman","role":"Creator","department":"Writing"},{"media_type":"tv","tmdb_id":"274395","title":"The Land","release_date":"2027-02-15","studios":"20th Television; Rhode Island Ave. Productions; Skydance Sports","networks":"Hulu","person_name":"Dan Fogelman","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"274395","title":"The Land","release_date":"2027-02-15","studios":"20th Television; Rhode Island Ave. Productions; Skydance Sports","networks":"Hulu","person_name":"David Ellison","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"274395","title":"The Land","release_date":"2027-02-15","studios":"20th Television; Rhode Island Ave. Productions; Skydance Sports","networks":"Hulu","person_name":"Jason T. Reed","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"274395","title":"The Land","release_date":"2027-02-15","studios":"20th Television; Rhode Island Ave. Productions; Skydance Sports","networks":"Hulu","person_name":"Jess Rosenthal","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"274395","title":"The Land","release_date":"2027-02-15","studios":"20th Television; Rhode Island Ave. Productions; Skydance Sports","networks":"Hulu","person_name":"Jesse Sisgold","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"274395","title":"The Land","release_date":"2027-02-15","studios":"20th Television; Rhode Island Ave. Productions; Skydance Sports","networks":"Hulu","person_name":"Justin Adler","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"274395","title":"The Land","release_date":"2027-02-15","studios":"20th Television; Rhode Island Ave. Productions; Skydance Sports","networks":"Hulu","person_name":"Kevin Falls","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"285887","title":"Bloodaxe","release_date":"2027-01-20","studios":"MGM Television; O'Sullivan Productions; Toluca Pictures","networks":"Prime Video","person_name":"Horatio Hirst","role":"Creator","department":"Writing"},{"media_type":"tv","tmdb_id":"285887","title":"Bloodaxe","release_date":"2027-01-20","studios":"MGM Television; O'Sullivan Productions; Toluca Pictures","networks":"Prime Video","person_name":"Michael Hirst","role":"Creator","department":"Writing"},{"media_type":"tv","tmdb_id":"285887","title":"Bloodaxe","release_date":"2027-01-20","studios":"MGM Television; O'Sullivan Productions; Toluca Pictures","networks":"Prime Video","person_name":"Frederick E. O. Toye","role":"Director","department":"Directing"},{"media_type":"tv","tmdb_id":"285887","title":"Bloodaxe","release_date":"2027-01-20","studios":"MGM Television; O'Sullivan Productions; Toluca Pictures","networks":"Prime Video","person_name":"Arturo Interian","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"285887","title":"Bloodaxe","release_date":"2027-01-20","studios":"MGM Television; O'Sullivan Productions; Toluca Pictures","networks":"Prime Video","person_name":"Horatio Hirst","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"285887","title":"Bloodaxe","release_date":"2027-01-20","studios":"MGM Television; O'Sullivan Productions; Toluca Pictures","networks":"Prime Video","person_name":"John Weber","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"285887","title":"Bloodaxe","release_date":"2027-01-20","studios":"MGM Television; O'Sullivan Productions; Toluca Pictures","networks":"Prime Video","person_name":"Michael Hirst","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"285887","title":"Bloodaxe","release_date":"2027-01-20","studios":"MGM Television; O'Sullivan Productions; Toluca Pictures","networks":"Prime Video","person_name":"Morgan O'Sullivan","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"285887","title":"Bloodaxe","release_date":"2027-01-20","studios":"MGM Television; O'Sullivan Productions; Toluca Pictures","networks":"Prime Video","person_name":"Sheila Hockin","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"285887","title":"Bloodaxe","release_date":"2027-01-20","studios":"MGM Television; O'Sullivan Productions; Toluca Pictures","networks":"Prime Video","person_name":"Steve Stark","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"298546","title":"Driving Mom Crazy","release_date":"2026-10-18","studios":"Gala Pictures International","networks":"Netflix","person_name":"Hung Tzu-peng","role":"Director","department":"Directing"},{"media_type":"tv","tmdb_id":"298546","title":"Driving Mom Crazy","release_date":"2026-10-18","studios":"Gala Pictures International","networks":"Netflix","person_name":"Lin Chung-fu","role":"Director of Photography","department":"Camera"},{"media_type":"tv","tmdb_id":"298546","title":"Driving Mom Crazy","release_date":"2026-10-18","studios":"Gala Pictures International","networks":"Netflix","person_name":"Hsin Shu-pei","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"303655","title":"Bless the Congressman","release_date":"2027-01-17","studios":"Kakao Entertainment; Studio Dragon; Zip Cinema","networks":"tvN","person_name":"Kwon Jong-kwan","role":"Creator","department":"Writing"},{"media_type":"tv","tmdb_id":"303655","title":"Bless the Congressman","release_date":"2027-01-17","studios":"Kakao Entertainment; Studio Dragon; Zip Cinema","networks":"tvN","person_name":"김현빈","role":"Creator","department":"Writing"},{"media_type":"tv","tmdb_id":"303655","title":"Bless the Congressman","release_date":"2027-01-17","studios":"Kakao Entertainment; Studio Dragon; Zip Cinema","networks":"tvN","person_name":"Park Shin-woo","role":"Director","department":"Directing"},{"media_type":"tv","tmdb_id":"307879","title":"Boys and Spirits","release_date":"2026-12-04","studios":"","networks":"PTS XS","person_name":"Lin Ya-yu","role":"Director","department":"Directing"},{"media_type":"tv","tmdb_id":"311648","title":"Make Me Tingle","release_date":"2026-10-15","studios":"Gleline; KT Studio Genie; Studio Icon","networks":"TVING","person_name":"Joo Hwa-mi","role":"Creator","department":"Writing"},{"media_type":"tv","tmdb_id":"311648","title":"Make Me Tingle","release_date":"2026-10-15","studios":"Gleline; KT Studio Genie; Studio Icon","networks":"TVING","person_name":"Kang Eun-kyung","role":"Creator","department":"Writing"},{"media_type":"tv","tmdb_id":"311648","title":"Make Me Tingle","release_date":"2026-10-15","studios":"Gleline; KT Studio Genie; Studio Icon","networks":"TVING","person_name":"Kim Ye-ji","role":"Director","department":"Directing"},{"media_type":"tv","tmdb_id":"311853","title":"The Reassured Soul","release_date":"2026-10-30","studios":"Shasha","networks":"Netflix; Shasha","person_name":"Said El Marouk","role":"Director","department":"Directing"},{"media_type":"tv","tmdb_id":"313699","title":"Balaraw: Blood Island","release_date":"2026-10-29","studios":"","networks":"Netflix","person_name":"Bianca Balbuena","role":"Producer","department":"Production"},{"media_type":"tv","tmdb_id":"327293","title":"The Ambassador","release_date":"2027-01-05","studios":"Amaze Film + Television","networks":"CBC Television","person_name":"Tim McAuliffe","role":"Creator","department":"Writing"},{"media_type":"tv","tmdb_id":"327293","title":"The Ambassador","release_date":"2027-01-05","studios":"Amaze Film + Television","networks":"CBC Television","person_name":"Michael Souther","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"327293","title":"The Ambassador","release_date":"2027-01-05","studios":"Amaze Film + Television","networks":"CBC Television","person_name":"Teza Lawrence","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"327293","title":"The Ambassador","release_date":"2027-01-05","studios":"Amaze Film + Television","networks":"CBC Television","person_name":"Tim McAuliffe","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"327293","title":"The Ambassador","release_date":"2027-01-05","studios":"Amaze Film + Television","networks":"CBC Television","person_name":"Samantha Bee","role":"Producer","department":"Production"},{"media_type":"tv","tmdb_id":"332649","title":"Shadows of the Ten Ninja","release_date":"2026-10-23","studios":"TV Asahi","networks":"tv asahi","person_name":"Ishizaki Hiroya","role":"Producer","department":"Production"},{"media_type":"tv","tmdb_id":"332649","title":"Shadows of the Ten Ninja","release_date":"2026-10-23","studios":"TV Asahi","networks":"tv asahi","person_name":"Keiko Tanaka","role":"Producer","department":"Production"},{"media_type":"tv","tmdb_id":"332649","title":"Shadows of the Ten Ninja","release_date":"2026-10-23","studios":"TV Asahi","networks":"tv asahi","person_name":"Takahito Akiyama","role":"Producer","department":"Production"},{"media_type":"tv","tmdb_id":"332649","title":"Shadows of the Ten Ninja","release_date":"2026-10-23","studios":"TV Asahi","networks":"tv asahi","person_name":"Takashi Watanabe","role":"Producer","department":"Production"},{"media_type":"tv","tmdb_id":"332649","title":"Shadows of the Ten Ninja","release_date":"2026-10-23","studios":"TV Asahi","networks":"tv asahi","person_name":"Taku Mochizuki","role":"Producer","department":"Production"},{"media_type":"tv","tmdb_id":"332683","title":"ROCK PAPER LANDMINE","release_date":"2026-11-13","studios":"Amazon MGM Studios; KADOKAWA Daiei Studio; THE SEVEN","networks":"Prime Video","person_name":"Kazuaki Seki","role":"Director","department":"Directing"},{"media_type":"tv","tmdb_id":"332683","title":"ROCK PAPER LANDMINE","release_date":"2026-11-13","studios":"Amazon MGM Studios; KADOKAWA Daiei Studio; THE SEVEN","networks":"Prime Video","person_name":"Akira Morii","role":"Producer","department":"Production"},{"media_type":"tv","tmdb_id":"332683","title":"ROCK PAPER LANDMINE","release_date":"2026-11-13","studios":"Amazon MGM Studios; KADOKAWA Daiei Studio; THE SEVEN","networks":"Prime Video","person_name":"Naoto Inaba","role":"Producer","department":"Production"},{"media_type":"tv","tmdb_id":"332683","title":"ROCK PAPER LANDMINE","release_date":"2026-11-13","studios":"Amazon MGM Studios; KADOKAWA Daiei Studio; THE SEVEN","networks":"Prime Video","person_name":"Shuhei Sekiguchi","role":"Producer","department":"Production"},{"media_type":"tv","tmdb_id":"333533","title":"The One About Matthew Perry","release_date":"2026-10-27","studios":"Maxine Productions","networks":"Netflix","person_name":"Mary Robertson","role":"Director","department":"Directing"},{"media_type":"tv","tmdb_id":"333533","title":"The One About Matthew Perry","release_date":"2026-10-27","studios":"Maxine Productions","networks":"Netflix","person_name":"Aaron Saidman","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"333533","title":"The One About Matthew Perry","release_date":"2026-10-27","studios":"Maxine Productions","networks":"Netflix","person_name":"Eli Holzman","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"333533","title":"The One About Matthew Perry","release_date":"2026-10-27","studios":"Maxine Productions","networks":"Netflix","person_name":"Lisa Kalikow","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"333533","title":"The One About Matthew Perry","release_date":"2026-10-27","studios":"Maxine Productions","networks":"Netflix","person_name":"Mary Robertson","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"333533","title":"The One About Matthew Perry","release_date":"2026-10-27","studios":"Maxine Productions","networks":"Netflix","person_name":"Jessica Call","role":"Producer","department":"Production"},{"media_type":"tv","tmdb_id":"334810","title":"Blue Flower, Forest of Vessels","release_date":"2026-10-26","studios":"LesPros Entertainment; NHK","networks":"NHK G","person_name":"Kyohei Morinaga","role":"Producer","department":"Production"},{"media_type":"tv","tmdb_id":"335535","title":"Fading Grandeur","release_date":"2026-10-23","studios":"Cuidado con el Perro","networks":"Netflix","person_name":"Juan Cavestany","role":"Director","department":"Directing"},{"media_type":"tv","tmdb_id":"335535","title":"Fading Grandeur","release_date":"2026-10-23","studios":"Cuidado con el Perro","networks":"Netflix","person_name":"Álvaro Fernández Armero","role":"Director","department":"Directing"},{"media_type":"tv","tmdb_id":"336616","title":"Codename Nevis: 869 AM","release_date":"2027-05-03","studios":"","networks":"","person_name":"Varvara Mamagulishvili","role":"Creator","department":"Writing"},{"media_type":"tv","tmdb_id":"336616","title":"Codename Nevis: 869 AM","release_date":"2027-05-03","studios":"","networks":"","person_name":"Varvara Mamagulishvili","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"337911","title":"Corregidora: The Darkest Night in Mexican Soccer","release_date":"2026-10-15","studios":"Pacha Films; Warner Bros. Discovery Latin America","networks":"HBO Max","person_name":"Cecilia Abraham","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"337911","title":"Corregidora: The Darkest Night in Mexican Soccer","release_date":"2026-10-15","studios":"Pacha Films; Warner Bros. Discovery Latin America","networks":"HBO Max","person_name":"Luis del Valle","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"337911","title":"Corregidora: The Darkest Night in Mexican Soccer","release_date":"2026-10-15","studios":"Pacha Films; Warner Bros. Discovery Latin America","networks":"HBO Max","person_name":"Mariano Cesar","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"337911","title":"Corregidora: The Darkest Night in Mexican Soccer","release_date":"2026-10-15","studios":"Pacha Films; Warner Bros. Discovery Latin America","networks":"HBO Max","person_name":"Sergio Nakasone","role":"Executive Producer","department":"Production"},{"media_type":"tv","tmdb_id":"338159","title":"The Shadow","release_date":"2027-02-08","studios":"","networks":"","person_name":"Amro Samir Atef","role":"Creator","department":"Writing"},{"media_type":"tv","tmdb_id":"338159","title":"The Shadow","release_date":"2027-02-08","studios":"","networks":"","person_name":"Ahmed Nader Galal","role":"Director","department":"Directing"},{"media_type":"tv","tmdb_id":"338159","title":"The Shadow","release_date":"2027-02-08","studios":"","networks":"","person_name":"Maha Selim","role":"Producer","department":"Production"},{"media_type":"tv","tmdb_id":"338301","title":"Paige Prater: Gift of Friendship","release_date":"2027-04-15","studios":"Corus Entertainment; DreamWorks Animation Television; Imagine Kids+Family; Nelvana","networks":"","person_name":"Craig McCracken","role":"Creator","department":"Writing"},{"media_type":"tv","tmdb_id":"338301","title":"Paige Prater: Gift of Friendship","release_date":"2027-04-15","studios":"Corus Entertainment; DreamWorks Animation Television; Imagine Kids+Family; Nelvana","networks":"","person_name":"Bob Boyle","role":"Producer","department":"Production"},{"media_type":"tv","tmdb_id":"338379","title":"FnaBlox","release_date":"2027-08-19","studios":"","networks":"","person_name":"Renan Arcanjo","role":"Creator","department":"Writing"},{"media_type":"tv","tmdb_id":"338525","title":"Pulso Fílmico","release_date":"2026-10-31","studios":"DUALDRAWER Pictures","networks":"","person_name":"Alejo Mosquera","role":"Creator","department":"Writing"},{"media_type":"tv","tmdb_id":"338525","title":"Pulso Fílmico","release_date":"2026-10-31","studios":"DUALDRAWER Pictures","networks":"","person_name":"Faibert Mattey","role":"Creator","department":"Writing"},{"media_type":"tv","tmdb_id":"338525","title":"Pulso Fílmico","release_date":"2026-10-31","studios":"DUALDRAWER Pictures","networks":"","person_name":"Leomar Alcalá","role":"Director","department":"Directing"}],"predictions":[{"media_type":"tv","tmdb_id":"285887","title":"Bloodaxe","labelled":true,"big_production":"1.0000","p_big_production":0.9572},{"media_type":"tv","tmdb_id":"274395","title":"The Land","labelled":true,"big_production":"1.0000","p_big_production":0.9348},{"media_type":"tv","tmdb_id":"333533","title":"The One About Matthew Perry","labelled":true,"big_production":"1.0000","p_big_production":0.8648},{"media_type":"movie","tmdb_id":"1572400","title":"Shiver","labelled":true,"big_production":"1.0000","p_big_production":0.8296},{"media_type":"movie","tmdb_id":"1263022","title":"Get Lite","labelled":true,"big_production":"1.0000","p_big_production":0.824},{"media_type":"tv","tmdb_id":"337911","title":"Corregidora: The Darkest Night in Mexican Soccer","labelled":true,"big_production":"1.0000","p_big_production":0.807},{"media_type":"tv","tmdb_id":"327293","title":"The Ambassador","labelled":true,"big_production":"0.0000","p_big_production":0.7901},{"media_type":"tv","tmdb_id":"338525","title":"Pulso Fílmico","labelled":true,"big_production":"0.0000","p_big_production":0.6962},{"media_type":"tv","tmdb_id":"332683","title":"ROCK PAPER LANDMINE","labelled":true,"big_production":"1.0000","p_big_production":0.6913},{"media_type":"movie","tmdb_id":"1658611","title":"The Comebacker","labelled":true,"big_production":"1.0000","p_big_production":0.69},{"media_type":"movie","tmdb_id":"1227142","title":"Rakhi Sawant Ki Shaadi Mein","labelled":true,"big_production":"0.0000","p_big_production":0.6795},{"media_type":"movie","tmdb_id":"1755624","title":"Sleepover","labelled":true,"big_production":"1.0000","p_big_production":0.673},{"media_type":"tv","tmdb_id":"334810","title":"Blue Flower, Forest of Vessels","labelled":true,"big_production":"0.0000","p_big_production":0.6704},{"media_type":"tv","tmdb_id":"311648","title":"Make Me Tingle","labelled":true,"big_production":"0.0000","p_big_production":0.6649},{"media_type":"movie","tmdb_id":"1156621","title":"Teenage Mutant Ninja Turtles: Mutant Mayhem 2","labelled":true,"big_production":"1.0000","p_big_production":0.6524},{"media_type":"tv","tmdb_id":"298546","title":"Driving Mom Crazy","labelled":true,"big_production":"1.0000","p_big_production":0.6507},{"media_type":"movie","tmdb_id":"1287365","title":"The Liberation","labelled":true,"big_production":"0.0000","p_big_production":0.6447},{"media_type":"movie","tmdb_id":"1461519","title":"A Minecraft Movie Squared","labelled":true,"big_production":"1.0000","p_big_production":0.6379},{"media_type":"tv","tmdb_id":"204084","title":"Dreamland","labelled":true,"big_production":"0.0000","p_big_production":0.6369},{"media_type":"movie","tmdb_id":"556682","title":"F.A.S.T.","labelled":true,"big_production":"1.0000","p_big_production":0.6332},{"media_type":"movie","tmdb_id":"1417668","title":"Star Wars: Starfighter","labelled":true,"big_production":"1.0000","p_big_production":0.6219},{"media_type":"tv","tmdb_id":"335535","title":"Fading Grandeur","labelled":true,"big_production":"1.0000","p_big_production":0.5885},{"media_type":"tv","tmdb_id":"332649","title":"Shadows of the Ten Ninja","labelled":true,"big_production":"0.0000","p_big_production":0.5746},{"media_type":"tv","tmdb_id":"311853","title":"The Reassured Soul","labelled":true,"big_production":"1.0000","p_big_production":0.5474},{"media_type":"movie","tmdb_id":"1090869","title":"The Lord of the Rings: The Hunt for Gollum","labelled":true,"big_production":"1.0000","p_big_production":0.4996},{"media_type":"movie","tmdb_id":"1659499","title":"Nana","labelled":true,"big_production":"0.0000","p_big_production":0.4826},{"media_type":"movie","tmdb_id":"1389379","title":"Ranabaali","labelled":true,"big_production":"0.0000","p_big_production":0.4793},{"media_type":"movie","tmdb_id":"1623944","title":"Applause","labelled":true,"big_production":"0.0000","p_big_production":0.4549},{"media_type":"tv","tmdb_id":"313699","title":"Balaraw: Blood Island","labelled":true,"big_production":"1.0000","p_big_production":0.4365},{"media_type":"movie","tmdb_id":"1469522","title":"Álibi","labelled":true,"big_production":"0.0000","p_big_production":0.3951},{"media_type":"movie","tmdb_id":"1653809","title":"Anger Training","labelled":true,"big_production":"0.0000","p_big_production":0.3902},{"media_type":"movie","tmdb_id":"1651461","title":"Untitled Daniels Event Film","labelled":true,"big_production":"1.0000","p_big_production":0.3672},{"media_type":"movie","tmdb_id":"1696391","title":"Il Cuore Rubato se ami muori","labelled":true,"big_production":"0.0000","p_big_production":0.3523},{"media_type":"tv","tmdb_id":"307879","title":"Boys and Spirits","labelled":true,"big_production":"0.0000","p_big_production":0.3519},{"media_type":"movie","tmdb_id":"532652","title":"The Resurrection of the Christ: Part One","labelled":true,"big_production":"1.0000","p_big_production":0.3408},{"media_type":"movie","tmdb_id":"1382802","title":"Family Movie","labelled":true,"big_production":"0.0000","p_big_production":0.3329},{"media_type":"movie","tmdb_id":"1658368","title":"UNBROKEN: The Untold Story of Shen Yun","labelled":true,"big_production":"0.0000","p_big_production":0.3318},{"media_type":"movie","tmdb_id":"1771506","title":"The Closed Book","labelled":true,"big_production":"0.0000","p_big_production":0.3287},{"media_type":"movie","tmdb_id":"1024604","title":"Frozen III","labelled":true,"big_production":"1.0000","p_big_production":0.325},{"media_type":"tv","tmdb_id":"336616","title":"Codename Nevis: 869 AM","labelled":true,"big_production":"0.0000","p_big_production":0.3198},{"media_type":"movie","tmdb_id":"1575999","title":"Some Precious Memories","labelled":true,"big_production":"0.0000","p_big_production":0.2843},{"media_type":"movie","tmdb_id":"1783208","title":"The Man I Love","labelled":true,"big_production":"0.0000","p_big_production":0.2797},{"media_type":"tv","tmdb_id":"338159","title":"The Shadow","labelled":true,"big_production":"0.0000","p_big_production":0.27},{"media_type":"tv","tmdb_id":"338379","title":"FnaBlox","labelled":true,"big_production":"0.0000","p_big_production":0.2639},{"media_type":"movie","tmdb_id":"1740198","title":"JĀTI","labelled":true,"big_production":"0.0000","p_big_production":0.2612},{"media_type":"movie","tmdb_id":"1478893","title":"You’ve Got Mail","labelled":true,"big_production":"0.0000","p_big_production":0.2402},{"media_type":"movie","tmdb_id":"1396056","title":"Our Revolution","labelled":true,"big_production":"1.0000","p_big_production":0.2392},{"media_type":"movie","tmdb_id":"1696081","title":"Moral","labelled":true,"big_production":"0.0000","p_big_production":0.2378},{"media_type":"movie","tmdb_id":"1618609","title":"Joey&Fray","labelled":true,"big_production":"0.0000","p_big_production":0.2027},{"media_type":"movie","tmdb_id":"1480655","title":"Chercheurs","labelled":true,"big_production":"0.0000","p_big_production":0.1958},{"media_type":"movie","tmdb_id":"1788052","title":"First, Do No Harm","labelled":true,"big_production":"0.0000","p_big_production":0.1941},{"media_type":"movie","tmdb_id":"1755940","title":"L'Agence","labelled":true,"big_production":"0.0000","p_big_production":0.192},{"media_type":"tv","tmdb_id":"303655","title":"Bless the Congressman","labelled":true,"big_production":"0.0000","p_big_production":0.1849},{"media_type":"tv","tmdb_id":"338301","title":"Paige Prater: Gift of Friendship","labelled":true,"big_production":"1.0000","p_big_production":0.1741},{"media_type":"movie","tmdb_id":"1787438","title":"The Wetland","labelled":true,"big_production":"0.0000","p_big_production":0.1729},{"media_type":"movie","tmdb_id":"1731801","title":"Boys for Life","labelled":true,"big_production":"1.0000","p_big_production":0.1729},{"media_type":"movie","tmdb_id":"1570651","title":"House Party","labelled":true,"big_production":"0.0000","p_big_production":0.1729},{"media_type":"movie","tmdb_id":"1405205","title":"The Riverbank","labelled":true,"big_production":"0.0000","p_big_production":0.1729},{"media_type":"movie","tmdb_id":"1787478","title":"Crunch Point: Hunger and Hardship in Food Bank Britain","labelled":true,"big_production":"0.0000","p_big_production":0.1692},{"media_type":"movie","tmdb_id":"1783188","title":"Fruits of Our Labor","labelled":true,"big_production":"0.0000","p_big_production":0.1692},{"media_type":"movie","tmdb_id":"1553952","title":"Catechesis","labelled":true,"big_production":"0.0000","p_big_production":0.1645},{"media_type":"movie","tmdb_id":"1771370","title":"Even If It's a Film","labelled":true,"big_production":"0.0000","p_big_production":0.1604},{"media_type":"movie","tmdb_id":"1695819","title":"A Royal Stables Christmas","labelled":true,"big_production":"0.0000","p_big_production":0.1599},{"media_type":"movie","tmdb_id":"1632329","title":"Die drei ??? – Nacht in Angst","labelled":true,"big_production":"0.0000","p_big_production":0.1542},{"media_type":"movie","tmdb_id":"1617050","title":"Guido","labelled":true,"big_production":"0.0000","p_big_production":0.1425},{"media_type":"movie","tmdb_id":"1708611","title":"Starlight & You","labelled":true,"big_production":"0.0000","p_big_production":0.1415},{"media_type":"movie","tmdb_id":"1625365","title":"Frankie","labelled":true,"big_production":"0.0000","p_big_production":0.1413},{"media_type":"movie","tmdb_id":"1673399","title":"Mật Mã Đông Dương","labelled":true,"big_production":"0.0000","p_big_production":0.1395},{"media_type":"movie","tmdb_id":"1740088","title":"Sins of Kujo","labelled":true,"big_production":"0.0000","p_big_production":0.1395},{"media_type":"movie","tmdb_id":"1797155","title":"Take It Back","labelled":true,"big_production":"0.0000","p_big_production":0.1395},{"media_type":"movie","tmdb_id":"1794010","title":"Fuksas - Da tutta la vita","labelled":true,"big_production":"0.0000","p_big_production":0.1395},{"media_type":"movie","tmdb_id":"1478901","title":"Red Razor On Soft Skin","labelled":true,"big_production":"0.0000","p_big_production":0.1283},{"media_type":"movie","tmdb_id":"1770968","title":"The Lost Land","labelled":true,"big_production":"0.0000","p_big_production":0.1243},{"media_type":"movie","tmdb_id":"1720175","title":"La Violinista","labelled":true,"big_production":"0.0000","p_big_production":0.1238},{"media_type":"movie","tmdb_id":"1783438","title":"River's Dawn","labelled":true,"big_production":"0.0000","p_big_production":0.1238},{"media_type":"movie","tmdb_id":"1779313","title":"Backwoods","labelled":true,"big_production":"0.0000","p_big_production":0.1174},{"media_type":"movie","tmdb_id":"1796080","title":"A Gentle Apocalypse","labelled":true,"big_production":"0.0000","p_big_production":0.1113},{"media_type":"movie","tmdb_id":"1797423","title":"DISPLACED short film","labelled":true,"big_production":"0.0000","p_big_production":0.1107},{"media_type":"movie","tmdb_id":"1798382","title":"Homecoming Shenanigans","labelled":true,"big_production":"0.0000","p_big_production":0.1107},{"media_type":"movie","tmdb_id":"1529692","title":"For Better or Worse","labelled":true,"big_production":"0.0000","p_big_production":0.1072},{"media_type":"movie","tmdb_id":"1792084","title":"Wild Oranges and White Flowers","labelled":true,"big_production":"0.0000","p_big_production":0.1072},{"media_type":"movie","tmdb_id":"1571904","title":"Die Jahre mit dir","labelled":true,"big_production":"1.0000","p_big_production":0.1072},{"media_type":"movie","tmdb_id":"1677744","title":"Windstärke 17","labelled":true,"big_production":"0.0000","p_big_production":0.1072},{"media_type":"movie","tmdb_id":"1783195","title":"The Great White Wolf","labelled":true,"big_production":"0.0000","p_big_production":0.1072},{"media_type":"movie","tmdb_id":"1397390","title":"Enquanto o Céu Não Me Espera","labelled":true,"big_production":"0.0000","p_big_production":0.1072},{"media_type":"movie","tmdb_id":"1577061","title":"Cássia - O Filme","labelled":true,"big_production":"0.0000","p_big_production":0.1047},{"media_type":"movie","tmdb_id":"1681625","title":"Offline: Some Pranks Are Serious","labelled":true,"big_production":"0.0000","p_big_production":0.1014},{"media_type":"movie","tmdb_id":"1648283","title":"Overdrive","labelled":true,"big_production":"0.0000","p_big_production":0.1013},{"media_type":"movie","tmdb_id":"1583234","title":"Rattakus","labelled":true,"big_production":"0.0000","p_big_production":0.0896},{"media_type":"movie","tmdb_id":"1761108","title":"Pit Of Bones 5","labelled":true,"big_production":"0.0000","p_big_production":0.0843},{"media_type":"movie","tmdb_id":"1763929","title":"Deathbed","labelled":true,"big_production":"0.0000","p_big_production":0.0803},{"media_type":"movie","tmdb_id":"1520395","title":"Mei Mei","labelled":true,"big_production":"0.0000","p_big_production":0.076},{"media_type":"movie","tmdb_id":"1610153","title":"Kacau","labelled":true,"big_production":"0.0000","p_big_production":0.0722},{"media_type":"movie","tmdb_id":"1588353","title":"Scrying Session #2","labelled":true,"big_production":"0.0000","p_big_production":0.0699},{"media_type":"movie","tmdb_id":"1727511","title":"O Que é Demais Nunca é o Bastante","labelled":true,"big_production":"0.0000","p_big_production":0.0628},{"media_type":"movie","tmdb_id":"1756070","title":"The Death Phone","labelled":true,"big_production":"0.0000","p_big_production":0.0564},{"media_type":"movie","tmdb_id":"1723919","title":"Desencuentro 2","labelled":true,"big_production":"0.0000","p_big_production":0.0517},{"media_type":"movie","tmdb_id":"1754399","title":"Final DOOM: End of an Era","labelled":true,"big_production":"0.0000","p_big_production":0.0497},{"media_type":"movie","tmdb_id":"924373","title":"SPECIOUS","labelled":true,"big_production":"0.0000","p_big_production":0.0471},{"media_type":"movie","tmdb_id":"1377562","title":"\"Jazz in the City\"","labelled":true,"big_production":"0.0000","p_big_production":0.0258}]}</script>
+<script>
+// Stand-in for the Claude dashboard runtime: computes each calculation once from the embedded files.
+window.dash = (() => {
+  const raw = JSON.parse(document.getElementById('uc-data').textContent);
+  const calcs = [];
+  // build_dashboard.py puts every credit row in `upcoming_releases` (current CSV layout) and leaves the
+  // other historic inputs empty. `predictions` holds the model's P(big production) per title -- see WEEKEND_PLAN.md.
+  const results = { credits: raw.credits || [], releases: raw.releases || [], upcoming_releases: raw.upcoming_releases || [], releases_nov_jun: raw.releases_nov_jun || [], releases_2027_quarterly: raw.releases_2027_quarterly || [], predictions: raw.predictions || [] };
+  let computed = false;
+  const listeners = [];
+  const compute = () => {
+    if (computed) return;
+    computed = true;
+    for (const [id, o] of calcs) results[id] = o.fn(...o.inputs.map((i) => results[i] || []));
+  };
+  const accent = getComputedStyle(document.documentElement).getPropertyValue('--uc-accent-base').trim() || '#2f5fd0';
+  let t;
+  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => listeners.forEach((fn) => fn()), 120); });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => location.reload());
+  return {
+    colors: [accent, '#d9822b', '#2a9d8f', '#c2477a', '#7a5cc7', '#4f9d3a', '#b8860b', '#3c8dbc'],
+    calc: (id, o) => calcs.push([id, o]),
+    data: (id) => { compute(); return id in results ? { status: 'ok', data: results[id] } : { status: 'missing', data: [] }; },
+    onData: (fn) => { listeners.push(fn); fn(); },
+  };
+})();
+</script>
+</head>
+<body>
+<main class="wrap">
+<style>
+  .uc { font-family: var(--font-anthropic-sans); display: grid; gap: var(--cds-gap-xl); }
+  .uc-head { display: grid; gap: var(--cds-gap-xs); }
+  .uc-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .uc-take { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); max-width: 72ch; }
+  .uc .uc-take b { font-weight: 500; color: var(--color-fg); }
+  .uc-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: var(--cds-gap-md); }
+  .uc-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); display: grid; gap: var(--cds-gap-xs); align-content: start; }
+  .uc-tile-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .uc-tile-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.1; font-variant-numeric: tabular-nums; min-height: 1.1em; }
+  .uc-tile-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .uc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--cds-gap-md); }
+  .uc-grid-main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--cds-gap-md); align-items: start; }
+  @media (max-width: 900px) { .uc-grid-main { grid-template-columns: minmax(0, 1fr); } }
+  .uc-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-md); min-width: 0; align-content: start; }
+  .uc-card-wide { grid-column: 1 / -1; }
+  @media (min-width: 1100px) { .uc-card-span2 { grid-column: span 2; } }
+  .uc-card-head { display: grid; gap: 2px; }
+  .uc-card-title { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+  .uc-card-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+  .uc-chart { position: relative; min-height: 220px; }
+  .uc-card-headrow { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); justify-content: space-between; align-items: start; }
+  .uc-card-headrow .uc-card-head { flex: 1 1 18rem; min-width: 0; }
+  .uc-select { font: inherit; font-size: var(--cds-font-size-caption); padding: 5px 8px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); cursor: pointer; }
+  .uc-select:focus-visible { outline: 2px solid var(--uc-accent); outline-offset: 1px; }
+  .uc-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); max-width: 16rem; z-index: 2; }
+  .uc-tip-date { color: var(--cds-text-secondary); }
+  .uc-rank { display: grid; gap: var(--cds-gap-sm); min-height: 220px; align-content: start; }
+  .uc-rank .uc-role { grid-template-columns: minmax(0, 13rem) minmax(4rem, 1fr) 4.5rem; }
+  .uc-rank .uc-role { cursor: pointer; border-radius: 6px; padding: 2px 4px; margin: -2px -4px; }
+  .uc-rank .uc-role:hover { background: var(--color-bg); }
+  .uc-rank .uc-role.is-picked { background: var(--color-bg); box-shadow: inset 0 0 0 1px var(--uc-accent); }
+  .uc-rank .uc-role:focus-visible { outline: 2px solid var(--uc-accent); outline-offset: 1px; }
+  .uc-rank .uc-role > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .uc-rank-more { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 4px 0 0; }
+  .uc-roles { display: grid; gap: var(--cds-gap-sm); min-height: 220px; align-content: start; }
+  .uc-role { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr) 3rem; align-items: center; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); }
+  .uc-role-bar { height: 12px; border-radius: 6px; background: var(--cds-chart-muted); }
+  .uc-role-bar.is-lead { background: var(--uc-accent); }
+  .uc-role-n { text-align: right; font-variant-numeric: tabular-nums; color: var(--color-fg-muted); }
+  .uc-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
+  .uc-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
+  .uc-seg button { font: inherit; font-size: var(--cds-font-size-caption); background: transparent; color: var(--color-fg-muted); border: 0; padding: 6px 12px; cursor: pointer; }
+  .uc-seg button + button { border-left: 1px solid var(--color-border-line); }
+  .uc-seg button[aria-pressed="true"] { background: var(--color-bg); color: var(--color-fg); font-weight: 500; }
+  .uc-search { font: inherit; font-size: var(--cds-font-size-caption); padding: 6px 10px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); flex: 1 1 12rem; min-width: 0; }
+  .uc-chip { font: inherit; font-size: var(--cds-font-size-caption); border: 1px solid var(--uc-accent); color: var(--uc-accent); background: transparent; border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+  .uc-count { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+  .uc-tablebox { max-height: 34rem; overflow: auto; border-top: 1px solid var(--color-border-line); }
+  .uc-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .uc-table th { position: sticky; top: 0; background: var(--color-panel); text-align: left; font-weight: 500; color: var(--color-fg-muted); padding: 8px 8px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; z-index: 1; }
+  .uc-table th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .uc-table th[aria-sort="ascending"] button::after { content: " ↑"; }
+  .uc-table th[aria-sort="descending"] button::after { content: " ↓"; }
+  .uc-table td { padding: 7px 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .uc-table .num { text-align: right; }
+  .uc-films tbody tr { cursor: pointer; }
+  .uc-films tbody tr:hover td { background: var(--color-bg); }
+  .uc-films tbody tr.is-picked td { background: var(--color-bg); }
+  .uc-films tbody tr.is-picked td:first-child { box-shadow: inset 3px 0 0 var(--uc-accent); }
+  .uc-films td.t { font-weight: 500; }
+  .uc a.uc-link { color: inherit; text-decoration: underline; text-decoration-color: var(--color-border-line); text-underline-offset: 2px; }
+  .uc a.uc-link:hover { color: var(--uc-accent); text-decoration-color: currentColor; }
+  .uc a.uc-ext { font-size: 11px; color: var(--color-fg-muted); text-decoration: none; border: 1px solid var(--color-border-line); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+  .uc a.uc-ext:hover { color: var(--uc-accent); border-color: currentColor; }
+  .uc-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; border: 1px solid var(--color-border-line); white-space: nowrap; }
+  .uc-pill.up { color: var(--color-ok); border-color: currentColor; }
+  .uc-pill.soon { color: var(--color-warn); border-color: currentColor; }
+  .uc-pill.out, .uc-pill.tbd { color: var(--color-fg-muted); }
+  .uc-pill.tbd { border-style: dashed; }
+  @media (max-width: 640px) { .uc-films .hide-narrow { display: none; } }
+  .uc-crew-meta { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+  .uc-crew-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-heading); margin: 0; }
+  .uc-crew-links { display: flex; gap: var(--cds-gap-sm); flex-wrap: wrap; }
+  .uc-fail { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); min-height: inherit; }
+  .uc-fail::before { content: ""; width: .375rem; height: .375rem; border-radius: 50%; background: var(--color-bad); }
+  [data-dash-source-state=empty] { color: transparent; }
+  [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+  .uc-seg button:focus-visible, .uc-table th button:focus-visible, .uc-search:focus-visible, .uc-films tbody tr:focus-visible, .uc a:focus-visible { outline: 2px solid var(--uc-accent); outline-offset: 1px; }
+</style>
+
+<div class="uc" id="overview">
+  <header class="uc-head">
+    <h1 class="uc-title">Upcoming Titles</h1>
+    <p class="uc-take" id="takeaway"><span class="dash-skeleton">—</span></p>
+  </header>
+
+  <section class="uc-tiles" id="tiles" aria-label="Headline figures">
+    <div class="uc-tile"><span class="uc-tile-label">Titles</span><span class="uc-tile-value dash-skeleton" data-source="summary" data-field="titles" data-row="0">—</span><span class="uc-tile-note"><span data-source="summary" data-field="movies" data-row="0">—</span> films · <span data-source="summary" data-field="series" data-row="0">—</span> series</span></div>
+    <div class="uc-tile"><span class="uc-tile-label">Still to release</span><span class="uc-tile-value dash-skeleton" data-source="summary" data-field="upcoming" data-row="0">—</span><span class="uc-tile-note">Dated today or later</span></div>
+    <div class="uc-tile"><span class="uc-tile-label">Next 30 days</span><span class="uc-tile-value dash-skeleton" data-source="summary" data-field="next30" data-row="0">—</span><span class="uc-tile-note">Releasing in the coming month</span></div>
+    <div class="uc-tile"><span class="uc-tile-label">No date yet</span><span class="uc-tile-value dash-skeleton" data-source="summary" data-field="undated" data-row="0">—</span><span class="uc-tile-note">TMDB lists no release date</span></div>
+    <div class="uc-tile"><span class="uc-tile-label">People</span><span class="uc-tile-value dash-skeleton" data-source="summary" data-field="people" data-row="0">—</span><span class="uc-tile-note">Distinct names</span></div>
+    <div class="uc-tile"><span class="uc-tile-label">Credits</span><span class="uc-tile-value dash-skeleton" data-source="summary" data-field="credits" data-row="0">—</span><span class="uc-tile-note">Person-role pairs</span></div>
+  </section>
+
+  <section class="uc-grid" id="patterns">
+    <div class="uc-card uc-card-wide" id="release-calendar">
+      <div class="uc-card-headrow">
+        <div class="uc-card-head">
+          <h2 class="uc-card-title" id="release-title">Releases per week</h2>
+          <p class="uc-card-note" id="release-note">Dated films and series. The dashed line is today; undated titles aren't shown.</p>
+        </div>
+        <label class="uc-card-note" for="release-period">View by
+          <select class="uc-select" id="release-period">
+            <option value="week">Week</option>
+            <option value="month">Month</option>
+            <option value="quarter">Quarter</option>
+            <option value="year">Year</option>
+          </select>
+        </label>
+      </div>
+      <div class="uc-chart" id="release-chart" data-source="release_counts"></div>
+    </div>
+    <div class="uc-card" id="crew-size">
+      <div class="uc-card-head">
+        <h2 class="uc-card-title">Crew size</h2>
+        <p class="uc-card-note">Titles by number of key credits listed on TMDB, a rough stand-in for production size. Click a bar to filter the Films and series table to those titles.</p>
+      </div>
+      <div class="uc-chart" id="crew-chart" data-source="crew_size"></div>
+    </div>
+    <div class="uc-card uc-card-span2" id="repeat-names">
+      <div class="uc-card-head">
+        <h2 class="uc-card-title">Names on more than one title</h2>
+        <p class="uc-card-note">Click a column heading to sort. Click a name to find them on TMDB, or use the IMDb button. Click a title to find it on IMDb.</p>
+      </div>
+      <div class="uc-controls">
+        <input class="uc-search" id="repeat-search" type="search" placeholder="Search names, roles or titles" aria-label="Search names, roles or titles">
+        <span class="uc-count" id="repeat-count"></span>
+      </div>
+      <div class="uc-tablebox" style="max-height: 20rem;">
+        <table class="uc-table" id="repeat-table" data-source="repeat_people" data-row-key="person_name">
+          <thead><tr>
+            <th data-field="person_name" data-k="person_name"><button type="button">Name</button></th>
+            <th data-field="titles_count" data-k="titles_count" class="num"><button type="button">Titles</button></th>
+            <th data-field="roles" data-k="roles"><button type="button">Roles</button></th>
+            <th data-field="titles">Credited on</th>
+            <th>IMDb</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="uc-grid" id="companies">
+    <div class="uc-card" id="studios">
+      <div class="uc-card-head">
+        <h2 class="uc-card-title">Studios</h2>
+        <p class="uc-card-note" id="studios-note">Titles per studio, top 12 with two or more titles. Percent is the share of titles that list a studio. Click a studio to filter the table.</p>
+      </div>
+      <div class="uc-rank" id="studios-chart" data-source="studio_rank"></div>
+    </div>
+    <div class="uc-card" id="networks">
+      <div class="uc-card-head">
+        <h2 class="uc-card-title">Networks</h2>
+        <p class="uc-card-note" id="networks-note">Series per network, top 12 with two or more series. Percent is the share of series that list a network. Click a network to filter the table.</p>
+      </div>
+      <div class="uc-rank" id="networks-chart" data-source="network_rank"></div>
+    </div>
+  </section>
+
+  <section class="uc-grid-main" id="titles-section">
+    <div class="uc-card" id="title-list">
+      <div class="uc-card-head">
+        <h2 class="uc-card-title">Films and series</h2>
+        <p class="uc-card-note">Titles released more than two weeks ago are hidden. Executive producers shows the first two TMDB lists; studios and networks come from the three newest exports only. Title opens its TMDB page; names search TMDB. Click a row for the full credit list.</p>
+      </div>
+      <div class="uc-controls">
+        <div class="uc-seg" role="group" aria-label="Release status" id="status-seg">
+          <button type="button" data-v="Upcoming" aria-pressed="true">Upcoming</button>
+          <button type="button" data-v="No date" aria-pressed="false">No date</button>
+          <button type="button" data-v="Released" aria-pressed="false">Released</button>
+          <button type="button" data-v="" aria-pressed="false">All</button>
+        </div>
+        <div class="uc-seg" role="group" aria-label="Type" id="type-seg">
+          <button type="button" data-v="" aria-pressed="true">Films &amp; series</button>
+          <button type="button" data-v="movie" aria-pressed="false">Films</button>
+          <button type="button" data-v="tv" aria-pressed="false">Series</button>
+        </div>
+        <input class="uc-search" id="title-search" type="search" placeholder="Search titles or names" aria-label="Search titles or names">
+        <button type="button" class="uc-chip" id="crew-chip" hidden></button>
+        <button type="button" class="uc-chip" id="studio-chip" hidden></button>
+        <button type="button" class="uc-chip" id="network-chip" hidden></button>
+        <button type="button" class="uc-chip" id="release-chip" hidden></button>
+        <span class="uc-count" id="title-count"></span>
+      </div>
+      <div class="uc-tablebox">
+        <table class="uc-table uc-films" id="titles-table" data-source="titles" data-row-key="key">
+          <thead><tr>
+            <th data-field="title" data-k="title"><button type="button">Title</button></th>
+            <th data-field="release_date" data-k="release_date"><button type="button">Release</button></th>
+            <th data-field="status" data-k="status"><button type="button">Status</button></th>
+            <th data-field="director" data-k="director"><button type="button">Director</button></th>
+            <th data-field="exec_producers" data-k="exec_producers" class="hide-narrow"><button type="button">Executive producers</button></th>
+            <th data-field="studios" data-k="studios" class="hide-narrow"><button type="button">Studios</button></th>
+            <th data-field="networks" data-k="networks" class="hide-narrow"><button type="button">Networks</button></th>
+            <th data-field="credits" data-k="credits" class="num"><button type="button">Credits</button></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="uc-card" id="crew">
+      <div class="uc-card-head">
+        <p class="uc-crew-meta">Full credit list</p>
+        <h2 class="uc-crew-title" id="crew-title">—</h2>
+        <p class="uc-crew-meta" id="crew-meta"></p>
+        <div class="uc-crew-links" id="crew-links"></div>
+      </div>
+      <div class="uc-tablebox" style="max-height: 30rem;">
+        <table class="uc-table uc-crew" id="crew-table" data-source="all_credits" data-row-key="media_type,tmdb_id,person_name,role">
+          <thead><tr>
+            <th data-field="person_name">Name</th>
+            <th data-field="role">Role</th>
+            <th>IMDb</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+dash.calc('all_credits', {
+  inputs: ['credits', 'releases', 'upcoming_releases', 'releases_nov_jun', 'releases_2027_quarterly'],
+  title: 'All credits combined',
+  description: 'All five TMDB exports as one list (the last three with studios and networks), leaving out titles released more than 14 days before today (undated titles stay). The first file is all films (its movie_id is the TMDB id); exact duplicate rows are dropped.',
+  fn: (credits, releases, upcoming_releases, releases_nov_jun, releases_2027_quarterly) => {
+    const cutoff = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
+    const rows = [
+      ...credits.map((r) => ({ media_type: 'movie', tmdb_id: String(r.movie_id), title: r.title, release_date: r.release_date || '', studios: '', networks: '', person_name: r.person_name, role: r.role, department: r.department })),
+      ...[...releases, ...upcoming_releases, ...releases_nov_jun, ...releases_2027_quarterly].map((r) => ({ media_type: r.media_type, tmdb_id: String(r.tmdb_id), title: r.title, release_date: r.release_date || '', studios: r.studios || '', networks: r.networks || '', person_name: r.person_name, role: r.role, department: r.department })),
+    ];
+    const seen = new Set();
+    return rows.filter((r) => {
+      if (r.release_date && r.release_date < cutoff) return false;
+      const k = [r.media_type, r.tmdb_id, r.person_name, r.role].join('|');
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+  },
+});
+
+dash.calc('titles', {
+  inputs: ['all_credits'],
+  title: 'Titles with key crew',
+  description: 'One row per film or series: release date, status as of today (Upcoming, Released, or No date), its director, the first two executive producers in TMDB order, its studios and networks, and its credit count.',
+  fn: (all_credits) => {
+    const today = new Date().toISOString().slice(0, 10);
+    const byTitle = new Map();
+    for (const r of all_credits) {
+      const key = r.media_type + '-' + r.tmdb_id;
+      if (!byTitle.has(key)) byTitle.set(key, []);
+      byTitle.get(key).push(r);
+    }
+    return [...byTitle].map(([key, rows]) => {
+      const names = (role) => [...new Set(rows.filter((r) => r.role === role).map((r) => r.person_name))].join(', ');
+      const date = (rows.find((r) => r.release_date) || rows[0]).release_date;
+      return {
+        key,
+        media_type: rows[0].media_type,
+        tmdb_id: rows[0].tmdb_id,
+        title: rows[0].title,
+        release_date: date,
+        status: !date ? 'No date' : date >= today ? 'Upcoming' : 'Released',
+        director: names('Director'),
+        exec_producers: [...new Set(rows.filter((r) => r.role === 'Executive Producer').map((r) => r.person_name))].slice(0, 2).join(', '),
+        studios: (rows.find((r) => r.studios) || {}).studios || '',
+        networks: (rows.find((r) => r.networks) || {}).networks || '',
+        credits: rows.length,
+      };
+    }).sort((a, b) => ((a.release_date || '9999') < (b.release_date || '9999') ? -1 : (a.release_date || '9999') > (b.release_date || '9999') ? 1 : 0));
+  },
+});
+
+dash.calc('summary', {
+  inputs: ['titles', 'all_credits'],
+  title: 'Headline counts',
+  description: 'Titles, films, series, credits and distinct people; titles still to release, releasing within 30 days of today, with no date, and released before 2025.',
+  fn: (titles, all_credits) => {
+    const today = new Date().toISOString().slice(0, 10);
+    const in30 = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+    const upcoming = titles.filter((t) => t.status === 'Upcoming');
+    return [{
+      titles: titles.length,
+      movies: titles.filter((t) => t.media_type === 'movie').length,
+      series: titles.filter((t) => t.media_type === 'tv').length,
+      credits: all_credits.length,
+      people: new Set(all_credits.map((r) => r.person_name)).size,
+      upcoming: upcoming.length,
+      next30: upcoming.filter((t) => t.release_date <= in30).length,
+      undated: titles.filter((t) => t.status === 'No date').length,
+      catalog: titles.filter((t) => t.release_date && t.release_date < '2025-01-01').length,
+      next_title: upcoming.length ? upcoming[0].title : '',
+      next_date: upcoming.length ? upcoming[0].release_date : '',
+    }];
+  },
+});
+
+dash.calc('crew_size', {
+  inputs: ['titles'],
+  title: 'Titles by crew size',
+  description: 'Titles on the dashboard grouped by how many key credits (director, producers, cinematographer, editor, creator) TMDB lists for them.',
+  fn: (titles) => {
+    const bins = [
+      { bin: '1', min: 1, max: 1 },
+      { bin: '2–5', min: 2, max: 5 },
+      { bin: '6–10', min: 6, max: 10 },
+      { bin: '11–20', min: 11, max: 20 },
+      { bin: '21+', min: 21, max: 9999 },
+    ];
+    return bins.map((b) => {
+      const inBin = titles.filter((t) => t.credits >= b.min && t.credits <= b.max);
+      return { ...b, titles: inBin.length, share: titles.length ? inBin.length / titles.length : 0, upcoming: inBin.filter((t) => t.status === 'Upcoming').length };
+    });
+  },
+});
+
+dash.calc('repeat_people', {
+  inputs: ['all_credits'],
+  title: 'Names on 2+ titles',
+  description: 'People credited on two or more films or series, with how many, which, and the roles they hold across them.',
+  fn: (all_credits) => {
+    const m = new Map();
+    for (const r of all_credits) {
+      const p = m.get(r.person_name) || { person_name: r.person_name, keys: new Set(), titles: new Set(), roles: new Set() };
+      p.keys.add(r.media_type + '-' + r.tmdb_id);
+      p.titles.add(r.title);
+      p.roles.add(r.role);
+      m.set(r.person_name, p);
+    }
+    return [...m.values()].filter((p) => p.keys.size > 1)
+      .map((p) => ({ person_name: p.person_name, titles_count: p.keys.size, roles: [...p.roles].sort().join(', '), titles: [...p.titles].join('; ') }))
+      .sort((a, b) => b.titles_count - a.titles_count || a.person_name.localeCompare(b.person_name));
+  },
+});
+
+dash.calc('studio_rank', {
+  inputs: ['titles'],
+  title: 'Top studios',
+  description: 'Titles per studio, top 12 among studios on two or more titles; share is out of all titles that list any studio.',
+  fn: (titles) => {
+    const listed = titles.filter((t) => t.studios);
+    const counts = new Map();
+    for (const t of listed) {
+      for (const name of new Set(t.studios.split('; ').map((x) => x.trim()).filter(Boolean))) counts.set(name, (counts.get(name) || 0) + 1);
+    }
+    return [...counts]
+      .filter(([, n]) => n >= 2)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 12)
+      .map(([name, n]) => ({ name, titles: n, share: n / listed.length, listed_titles: listed.length, companies: counts.size }));
+  },
+});
+
+dash.calc('network_rank', {
+  inputs: ['titles'],
+  title: 'Top networks',
+  description: 'Series per network, top 12 among networks on two or more titles; share is out of all titles that list any network.',
+  fn: (titles) => {
+    const listed = titles.filter((t) => t.networks);
+    const counts = new Map();
+    for (const t of listed) {
+      for (const name of new Set(t.networks.split('; ').map((x) => x.trim()).filter(Boolean))) counts.set(name, (counts.get(name) || 0) + 1);
+    }
+    return [...counts]
+      .filter(([, n]) => n >= 2)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 12)
+      .map(([name, n]) => ({ name, titles: n, share: n / listed.length, listed_titles: listed.length, companies: counts.size }));
+  },
+});
+
+dash.calc('release_counts', {
+  inputs: ['titles'],
+  title: 'Releases per week, month, quarter and year',
+  description: 'Dated films and series counted per week (starting Monday), per month, per quarter and per year, with empty periods filled as zero. Undated titles are left out.',
+  fn: (titles) => {
+    const iso = (d) => d.toISOString().slice(0, 10);
+    const startOf = {
+      week: (s) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return iso(d); },
+      month: (s) => s.slice(0, 7) + '-01',
+      quarter: (s) => s.slice(0, 5) + String(Math.floor((Number(s.slice(5, 7)) - 1) / 3) * 3 + 1).padStart(2, '0') + '-01',
+      year: (s) => s.slice(0, 4) + '-01-01',
+    };
+    const next = {
+      week: (d) => d.setUTCDate(d.getUTCDate() + 7),
+      month: (d) => d.setUTCMonth(d.getUTCMonth() + 1),
+      quarter: (d) => d.setUTCMonth(d.getUTCMonth() + 3),
+      year: (d) => d.setUTCFullYear(d.getUTCFullYear() + 1),
+    };
+    const dated = titles.filter((t) => t.release_date);
+    const out = [];
+    for (const period of ['week', 'month', 'quarter', 'year']) {
+      const m = new Map();
+      for (const t of dated) {
+        const k = startOf[period](t.release_date);
+        const e = m.get(k) || { films: 0, series: 0, titles: [] };
+        if (t.media_type === 'tv') e.series += 1; else e.films += 1;
+        e.titles.push(t.title);
+        m.set(k, e);
+      }
+      const keys = [...m.keys()].sort();
+      if (!keys.length) continue;
+      for (const d = new Date(keys[0] + 'T00:00:00Z'); iso(d) <= keys[keys.length - 1]; next[period](d)) {
+        const k = iso(d);
+        const e = m.get(k);
+        out.push({ period, start: k, total: e ? e.films + e.series : 0, films: e ? e.films : 0, series: e ? e.series : 0, titles: e ? e.titles.join('; ') : '' });
+      }
+    }
+    return out;
+  },
+});
+</script>
+
+<script>
+(() => {
+  const root = document.querySelector('.uc');
+  root.style.setProperty('--uc-accent', dash.colors[0]);
+  const fmt = d3.format(',');
+  const fmtDate = (s) => (s ? d3.utcFormat('%b %-d, %Y')(new Date(s + 'T00:00:00Z')) : 'TBA');
+  const fmtShort = (s) => d3.utcFormat('%b %-d')(new Date(s + 'T00:00:00Z'));
+  const todayStr = () => new Date().toISOString().slice(0, 10);
+  const soonStr = () => new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+
+  // External links. TMDB titles link straight to their page; people link to a name search,
+  // since the exports carry no person ids.
+  const tmdbTitle = (t) => `https://www.themoviedb.org/${t.media_type}/${encodeURIComponent(t.tmdb_id)}`;
+  const tmdbPerson = (name) => `https://www.themoviedb.org/search/person?query=${encodeURIComponent(name)}`;
+  const imdbPerson = (name) => `https://www.imdb.com/find/?q=${encodeURIComponent(name)}&s=nm`;
+  const imdbTitle = (title) => `https://www.imdb.com/find/?q=${encodeURIComponent(title)}&s=tt`;
+  const link = (href, text, cls = 'uc-link', label) => {
+    const a = document.createElement('a');
+    a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = cls;
+    a.textContent = text;
+    if (label) a.setAttribute('aria-label', label);
+    return a;
+  };
+  // A cell of comma-separated names, each a TMDB search link; its text stays the plain list.
+  const namesCell = (list, cls) => {
+    const td = document.createElement('td');
+    if (cls) td.className = cls;
+    if (!list) { td.textContent = '—'; return td; }
+    list.split(', ').forEach((n, i) => {
+      if (i) td.append(', ');
+      td.append(link(tmdbPerson(n), n));
+    });
+    return td;
+  };
+
+  const fail = (el) => {
+    el.classList.remove('dash-skeleton');
+    const div = document.createElement('div');
+    div.className = 'uc-fail';
+    div.textContent = 'Failed to load';
+    el.replaceChildren(div);
+  };
+  const failed = (s) => s.status === 'error' || s.status === 'connect' || s.status === 'declined' || s.status === 'missing';
+  const failRow = (tb, cols) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = cols; fail(td); tr.appendChild(td); tb.replaceChildren(tr); };
+
+  const state = { status: 'Upcoming', type: '', crew: '', studio: '', network: '', release: '', q: '', sort: 'release_date', dir: 1, picked: null };
+
+  // Tiles and takeaway
+  function drawSummary() {
+    const s = dash.data('summary');
+    const vals = document.querySelectorAll('#tiles [data-source="summary"]');
+    const take = document.getElementById('takeaway');
+    if (s.status !== 'ok' || !s.data.length) {
+      vals.forEach((el) => { if (failed(s)) fail(el); else { if (el.classList.contains('uc-tile-value')) el.classList.add('dash-skeleton'); el.textContent = '—'; } });
+      if (failed(s)) take.textContent = '';
+      return;
+    }
+    const r = s.data[0];
+    vals.forEach((el) => { el.classList.remove('dash-skeleton'); el.textContent = fmt(r[el.dataset.field]); });
+    const b = (field, text) => {
+      const el = document.createElement('b');
+      el.dataset.source = 'summary'; el.dataset.field = field; el.dataset.row = '0';
+      el.textContent = text;
+      return el;
+    };
+    const parts = [];
+    if (r.upcoming) {
+      parts.push(b('next30', fmt(r.next30)), ' titles release in the next 30 days, starting with ',
+        b('next_title', r.next_title), ' on ', fmtShort(r.next_date), '. ');
+    } else {
+      parts.push('Nothing dated is still to release. ');
+    }
+    if (r.undated) parts.push(b('undated', fmt(r.undated)), ' titles have no release date on TMDB yet');
+    if (r.catalog) parts.push(r.undated ? ', and ' : '', b('catalog', fmt(r.catalog)), ' are catalog titles from before 2025');
+    if (r.undated || r.catalog) parts.push('.');
+    take.replaceChildren(...parts);
+  }
+
+  // Releases chart (week / month / year)
+  const tip = document.createElement('div');
+  tip.className = 'uc-tip'; tip.hidden = true;
+  const periodSel = document.getElementById('release-period');
+  periodSel.addEventListener('change', () => drawReleases());
+  const PERIOD = {
+    week: { title: 'Releases per week', floor: d3.utcMonday, label: (s) => 'Week of ' + fmtShort(s) },
+    month: { title: 'Releases per month', floor: d3.utcMonth, label: (s) => d3.utcFormat('%B %Y')(new Date(s + 'T00:00:00Z')) },
+    quarter: {
+      title: 'Releases per quarter',
+      floor: {
+        floor: (d) => new Date(Date.UTC(d.getUTCFullYear(), Math.floor(d.getUTCMonth() / 3) * 3, 1)),
+        offset: (d, n) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 3 * n, 1)),
+      },
+      label: (s) => `Q${Math.floor((Number(s.slice(5, 7)) - 1) / 3) + 1} ${s.slice(0, 4)}`,
+    },
+    year: { title: 'Releases per year', floor: d3.utcYear, label: (s) => s.slice(0, 4) },
+  };
+  function drawReleases() {
+    const el = document.getElementById('release-chart');
+    const period = periodSel.value;
+    const P = PERIOD[period];
+    document.getElementById('release-title').textContent = P.title;
+    document.getElementById('release-note').textContent = period === 'week'
+      ? "Dated films and series. Blue is this week and later; the dashed line is today. Undated titles aren't shown. Click a bar to filter the table."
+      : `Dated films and series. Blue is this ${period} and later. Undated titles aren't shown. Click a bar to filter the table.`;
+    const s = dash.data('release_counts');
+    if (failed(s)) { fail(el); return; }
+    if (s.status !== 'ok') { el.replaceChildren(); el.classList.add('dash-skeleton'); return; }
+    el.classList.remove('dash-skeleton');
+    const rows = s.data.filter((d) => d.period === period);
+    const W = Math.max(el.clientWidth, 280), H = 220;
+    el.replaceChildren();
+    if (!rows.length) return;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', P.title);
+    const max = d3.max(rows, (d) => d.total) || 1;
+    const yTicks = d3.scaleLinear([0, max], [0, 1]).ticks(Math.min(max, 4)).filter(Number.isInteger);
+    const probe = svg.append('text').attr('font-size', 11).text(fmt(max));
+    const left = probe.node().getComputedTextLength() + 10;
+    probe.remove();
+    const m = { t: 18, r: 8, b: 26, l: left };
+    const x = d3.scaleBand(rows.map((d) => d.start), [m.l, W - m.r]).paddingInner(period === 'week' ? 0.25 : 0.35);
+    const y = d3.scaleLinear([0, max], [H - m.b, m.t]);
+    const g = svg.append('g');
+    g.selectAll('line.grid').data(yTicks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d))
+      .attr('stroke', 'var(--cds-chart-grid)').attr('stroke-width', 1);
+    g.selectAll('text.yt').data(yTicks).join('text').attr('x', m.l - 6).attr('y', (d) => y(d)).attr('dy', '0.32em').attr('text-anchor', 'end')
+      .attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text((d) => fmt(d));
+    // x labels
+    let lastKey = '', lastEnd = -Infinity;
+    rows.forEach((d, i) => {
+      const dt = new Date(d.start + 'T00:00:00Z');
+      let text, anchor = 'middle', xx = x(d.start) + x.bandwidth() / 2;
+      if (period === 'week') {
+        const mo = d.start.slice(0, 7);
+        if (mo === lastKey) return;
+        lastKey = mo;
+        anchor = 'start'; xx = x(d.start);
+        text = d3.utcFormat(dt.getUTCMonth() === 0 || i === 0 ? '%b %Y' : '%b')(dt);
+      } else if (period === 'quarter') {
+        const q = Math.floor(dt.getUTCMonth() / 3) + 1;
+        text = q === 1 || i === 0 ? `Q${q} ${dt.getUTCFullYear()}` : `Q${q}`;
+      } else if (period === 'month') {
+        text = d3.utcFormat(dt.getUTCMonth() === 0 || i === 0 ? '%b %Y' : '%b')(dt);
+      } else {
+        text = d.start.slice(0, 4);
+      }
+      const t = g.append('text').attr('y', H - 8).attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').attr('text-anchor', anchor).text(text);
+      const w = t.node().getComputedTextLength();
+      const x0 = anchor === 'middle' ? xx - w / 2 : xx;
+      if (x0 < lastEnd + 8) { t.remove(); return; }
+      t.attr('x', xx);
+      lastEnd = x0 + w;
+    });
+    g.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b).attr('stroke', 'var(--cds-chart-axis)');
+    const today = todayStr();
+    const tDate = new Date(today + 'T00:00:00Z');
+    const curStart = d3.utcFormat('%Y-%m-%d')(P.floor.floor(tDate));
+    const bw = Math.min(x.bandwidth(), period === 'week' ? 32 : 48);
+    const off = (x.bandwidth() - bw) / 2;
+    const bars = g.selectAll('rect.bar').data(rows.filter((d) => d.total > 0)).join('rect')
+      .attr('x', (d) => x(d.start) + off).attr('width', bw)
+      .attr('y', (d) => y(d.total)).attr('height', (d) => y(0) - y(d.total))
+      .attr('rx', Math.min(4, bw / 2))
+      .attr('fill', (d) => (d.start >= curStart ? dash.colors[0] : 'var(--cds-chart-muted)'))
+      .attr('stroke', (d) => (state.release && state.release.start === d.start && state.release.label === P.label(d.start) ? 'var(--color-fg)' : 'none')).attr('stroke-width', 2);
+    const firstS = rows[0].start, lastS = rows[rows.length - 1].start;
+    if (period === 'week' && today >= firstS) {
+      let tx;
+      if (x(curStart) !== undefined) {
+        const s0 = P.floor.floor(tDate), s1 = P.floor.offset(s0, 1);
+        tx = x(curStart) + x.step() * ((tDate - s0) / (s1 - s0));
+      } else if (curStart > lastS) tx = W - m.r;
+      if (tx !== undefined) {
+        g.append('line').attr('x1', tx).attr('x2', tx).attr('y1', m.t - 6).attr('y2', H - m.b)
+          .attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+        const lbl = g.append('text').attr('y', m.t - 8).attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text('Today');
+        const lw = lbl.node().getComputedTextLength();
+        lbl.attr('x', Math.min(Math.max(tx - lw / 2, m.l), W - m.r - lw));
+      }
+    }
+    el.appendChild(tip);
+    g.selectAll('rect.hit').data(rows).join('rect').attr('class', 'hit')
+      .attr('x', (d) => x(d.start) - (x.step() - x.bandwidth()) / 2).attr('width', x.step())
+      .attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent')
+      .on('mousemove', (event, d) => {
+        bars.attr('opacity', (b) => (b.start === d.start ? 1 : 0.45));
+        tip.hidden = false;
+        const head = document.createElement('div'); head.className = 'uc-tip-date'; head.textContent = P.label(d.start);
+        const parts = [];
+        if (d.films) parts.push(d.films === 1 ? '1 film' : fmt(d.films) + ' films');
+        if (d.series) parts.push(d.series === 1 ? '1 series' : fmt(d.series) + ' series');
+        const n = document.createElement('div'); n.textContent = parts.length ? parts.join(' · ') : 'No releases';
+        const list = d.titles ? d.titles.split('; ') : [];
+        const t = document.createElement('div');
+        t.textContent = list.slice(0, 8).join('; ') + (list.length > 8 ? `; +${list.length - 8} more` : '');
+        const hint = document.createElement('div'); hint.className = 'uc-tip-date';
+        hint.textContent = state.release && state.release.start === d.start && state.release.label === P.label(d.start) ? 'Click to clear the filter' : 'Click to filter the table';
+        tip.replaceChildren(head, n, ...(list.length ? [t] : []), ...(d.total ? [hint] : []));
+        const [px, py] = d3.pointer(event, el);
+        const tw = tip.offsetWidth;
+        tip.style.left = Math.min(Math.max(px - tw / 2, 0), el.clientWidth - tw) + 'px';
+        tip.style.top = Math.max(py - tip.offsetHeight - 12, 0) + 'px';
+      })
+      .on('mouseleave', () => { tip.hidden = true; bars.attr('opacity', 1); })
+      .style('cursor', (d) => (d.total ? 'pointer' : 'default'))
+      .on('click', (event, d) => {
+        if (!d.total) return;
+        const end = d3.utcFormat('%Y-%m-%d')(P.floor.offset(new Date(d.start + 'T00:00:00Z'), 1));
+        applyChartFilter('release', { start: d.start, end, label: P.label(d.start) });
+      });
+  }
+
+  // Studio / network ranked bars
+  const fmtPct = d3.format('.0%');
+  function drawRank(id, el, filterKey, unit, empty) {
+    const s = dash.data(id);
+    if (failed(s)) { fail(el); return; }
+    if (s.status !== 'ok') { el.replaceChildren(); el.classList.add('dash-skeleton'); return; }
+    el.classList.remove('dash-skeleton');
+    const rows = s.data;
+    if (!rows.length) {
+      const p = document.createElement('p'); p.className = 'uc-card-note'; p.textContent = empty;
+      el.replaceChildren(p); return;
+    }
+    const max = d3.max(rows, (d) => d.titles) || 1;
+    const items = rows.map((d, i) => {
+      const row = document.createElement('div'); row.className = 'uc-role';
+      const lab = document.createElement('span'); lab.textContent = d.name; lab.title = d.name;
+      const track = document.createElement('div');
+      const bar = document.createElement('div'); bar.className = 'uc-role-bar' + (i === 0 ? ' is-lead' : '');
+      bar.style.width = Math.max((d.titles / max) * 100, 1) + '%';
+      track.appendChild(bar);
+      const n = document.createElement('span'); n.className = 'uc-role-n'; n.textContent = `${fmt(d.titles)} · ${fmtPct(d.share)}`;
+      const picked = state[filterKey] === d.name;
+      row.title = `${d.name}: ${fmt(d.titles)} of ${fmt(d.listed_titles)} ${unit} (${fmtPct(d.share)}). ${picked ? 'Click to clear the filter' : 'Click to filter the table'}`;
+      row.tabIndex = 0;
+      row.setAttribute('role', 'button');
+      row.setAttribute('aria-pressed', String(picked));
+      if (picked) row.classList.add('is-picked');
+      row.addEventListener('click', () => applyChartFilter(filterKey, d.name));
+      row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); applyChartFilter(filterKey, d.name); } });
+      row.append(lab, track, n);
+      return row;
+    });
+    const more = rows[0].companies - rows.length;
+    if (more > 0) {
+      const p = document.createElement('p'); p.className = 'uc-rank-more';
+      p.textContent = `+${fmt(more)} more, out of ${fmt(rows[0].listed_titles)} ${unit} that list one`;
+      items.push(p);
+    }
+    el.replaceChildren(...items);
+  }
+  function drawCompanies() {
+    drawRank('studio_rank', document.getElementById('studios-chart'), 'studio', 'titles', 'No titles with a studio on two or more titles.');
+    drawRank('network_rank', document.getElementById('networks-chart'), 'network', 'series', 'No networks on two or more titles.');
+  }
+
+  // Chart clicks filter the Films and series table. They switch the status filter to All,
+  // since the charts count titles of every status.
+  const showAllStatuses = () => {
+    state.status = '';
+    document.querySelectorAll('#status-seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === '')));
+  };
+  const applyChartFilter = (key, value) => {
+    const same = value && typeof value === 'object' ? state[key] && state[key].label === value.label : state[key] === value;
+    state[key] = same ? '' : value;
+    if (state[key]) showAllStatuses();
+    drawCrewSize(); drawCompanies(); drawReleases(); drawTitles();
+    if (state[key]) document.getElementById('title-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  // Crew size histogram
+  const fmtPct0 = d3.format('.0%');
+  const crewTip = document.createElement('div');
+  crewTip.className = 'uc-tip'; crewTip.hidden = true;
+  function drawCrewSize() {
+    const el = document.getElementById('crew-chart');
+    const s = dash.data('crew_size');
+    if (failed(s)) { fail(el); return; }
+    if (s.status !== 'ok') { el.replaceChildren(); el.classList.add('dash-skeleton'); return; }
+    el.classList.remove('dash-skeleton');
+    const rows = s.data;
+    const W = Math.max(el.clientWidth, 260), H = 220;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Titles by crew size');
+    const m = { t: 22, r: 4, b: 40, l: 4 };
+    const x = d3.scaleBand(rows.map((d) => d.bin), [m.l, W - m.r]).paddingInner(0.28).paddingOuter(0.1);
+    const max = d3.max(rows, (d) => d.titles) || 1;
+    const y = d3.scaleLinear([0, max], [H - m.b, m.t]);
+    const g = svg.append('g');
+    g.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b).attr('stroke', 'var(--cds-chart-axis)');
+    const big = (d) => d.min >= 11;
+    const bw = Math.min(x.bandwidth(), 56);
+    const off = (x.bandwidth() - bw) / 2;
+    const bars = g.selectAll('rect.bar').data(rows).join('rect').attr('class', 'bar')
+      .attr('x', (d) => x(d.bin) + off).attr('width', bw)
+      .attr('y', (d) => y(d.titles)).attr('height', (d) => Math.max(y(0) - y(d.titles), d.titles ? 2 : 0))
+      .attr('rx', 4)
+      .attr('fill', (d) => (big(d) ? dash.colors[0] : 'var(--cds-chart-muted)'))
+      .attr('stroke', (d) => (state.crew === d.bin ? 'var(--color-fg)' : 'none')).attr('stroke-width', 2);
+    g.selectAll('text.v').data(rows).join('text').attr('x', (d) => x(d.bin) + x.bandwidth() / 2).attr('y', (d) => y(d.titles) - 6)
+      .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--color-fg)').style('font-variant-numeric', 'tabular-nums').text((d) => fmt(d.titles));
+    g.selectAll('text.l').data(rows).join('text').attr('x', (d) => x(d.bin) + x.bandwidth() / 2).attr('y', H - m.b + 16)
+      .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text((d) => d.bin);
+    g.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 6).attr('text-anchor', 'middle').attr('font-size', 11)
+      .attr('fill', 'var(--color-fg-muted)').text('Key credits per title');
+    el.appendChild(crewTip);
+    g.selectAll('rect.hit').data(rows).join('rect').attr('class', 'hit')
+      .attr('x', (d) => x(d.bin) - (x.step() - x.bandwidth()) / 2).attr('width', x.step())
+      .attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent').style('cursor', 'pointer')
+      .on('mousemove', (event, d) => {
+        bars.attr('opacity', (b) => (b.bin === d.bin ? 1 : 0.5));
+        crewTip.hidden = false;
+        const head = document.createElement('div'); head.className = 'uc-tip-date'; head.textContent = `${d.bin} key credit${d.bin === '1' ? '' : 's'}`;
+        const a = document.createElement('div'); a.textContent = `${fmt(d.titles)} titles · ${fmtPct0(d.share)} of all`;
+        const b2 = document.createElement('div'); b2.textContent = `${fmt(d.upcoming)} still to release`;
+        const c = document.createElement('div'); c.className = 'uc-tip-date'; c.textContent = state.crew === d.bin ? 'Click to clear the filter' : 'Click to filter the table';
+        crewTip.replaceChildren(head, a, b2, c);
+        const [px, py] = d3.pointer(event, el);
+        const tw = crewTip.offsetWidth;
+        crewTip.style.left = Math.min(Math.max(px - tw / 2, 0), el.clientWidth - tw) + 'px';
+        crewTip.style.top = Math.max(py - crewTip.offsetHeight - 12, 0) + 'px';
+      })
+      .on('mouseleave', () => { crewTip.hidden = true; bars.attr('opacity', 1); })
+      .on('click', (event, d) => {
+        applyChartFilter('crew', d.bin);
+      });
+  }
+
+  // Repeat names
+  const repeatSort = { key: 'titles_count', dir: -1 };
+  let repeatQuery = '';
+  const repeatSearch = document.getElementById('repeat-search');
+  repeatSearch.addEventListener('input', () => { repeatQuery = repeatSearch.value.trim().toLowerCase(); drawRepeat(); });
+  document.querySelectorAll('#repeat-table th[data-k]').forEach((th) => {
+    th.querySelector('button').addEventListener('click', () => {
+      const k = th.dataset.k;
+      if (repeatSort.key === k) repeatSort.dir = -repeatSort.dir;
+      else { repeatSort.key = k; repeatSort.dir = k === 'titles_count' ? -1 : 1; }
+      drawRepeat();
+    });
+  });
+  function drawRepeat() {
+    const tb = document.querySelector('#repeat-table tbody');
+    const s = dash.data('repeat_people');
+    if (failed(s)) { failRow(tb, 5); return; }
+    if (s.status !== 'ok') { tb.replaceChildren(); return; }
+    const k = repeatSort.key, dir = repeatSort.dir;
+    const rq = repeatQuery;
+    const matched = rq ? s.data.filter((d) => [d.person_name, d.roles, d.titles].join(' ').toLowerCase().includes(rq)) : s.data;
+    document.getElementById('repeat-count').textContent = `${fmt(matched.length)} of ${fmt(s.data.length)}`;
+    const rows = matched.slice().sort((a, b) =>
+      (k === 'titles_count' ? a[k] - b[k] : String(a[k]).localeCompare(String(b[k]))) * dir ||
+      b.titles_count - a.titles_count || a.person_name.localeCompare(b.person_name));
+    document.querySelectorAll('#repeat-table th[data-k]').forEach((th) => {
+      if (th.dataset.k === k) th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort');
+    });
+    tb.replaceChildren(...rows.map((d) => {
+      const tr = document.createElement('tr');
+      const a = document.createElement('td'); a.append(link(tmdbPerson(d.person_name), d.person_name));
+      const b = document.createElement('td'); b.className = 'num'; b.textContent = fmt(d.titles_count);
+      const r = document.createElement('td'); r.textContent = d.roles;
+      const c = document.createElement('td');
+      d.titles.split('; ').forEach((t, i) => {
+        if (i) c.append('; ');
+        c.append(link(imdbTitle(t), t, 'uc-link', `Find ${t} on IMDb`));
+      });
+      const e = document.createElement('td'); e.append(link(imdbPerson(d.person_name), 'IMDb ↗', 'uc-ext', `Find ${d.person_name} on IMDb`));
+      tr.append(a, b, r, c, e);
+      return tr;
+    }));
+  }
+
+  // Titles table
+  const segment = (id, keyName) => {
+    const seg = document.getElementById(id);
+    seg.addEventListener('click', (e) => {
+      const btn = e.target.closest('button'); if (!btn) return;
+      state[keyName] = btn.dataset.v;
+      seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      drawTitles();
+    });
+  };
+  segment('status-seg', 'status');
+  segment('type-seg', 'type');
+  const search = document.getElementById('title-search');
+  search.addEventListener('input', () => { state.q = search.value.trim().toLowerCase(); drawTitles(); });
+  document.querySelectorAll('#titles-table th').forEach((th) => {
+    th.querySelector('button').addEventListener('click', () => {
+      const k = th.dataset.k;
+      if (state.sort === k) state.dir = -state.dir; else { state.sort = k; state.dir = k === 'credits' ? -1 : 1; }
+      drawTitles();
+    });
+  });
+  for (const key of ['crew', 'studio', 'network', 'release']) {
+    document.getElementById(key + '-chip').addEventListener('click', () => { state[key] = ''; drawCrewSize(); drawCompanies(); drawReleases(); drawTitles(); });
+  }
+  const titlesBody = document.querySelector('#titles-table tbody');
+  const pick = (tr) => { if (!tr) return; state.picked = tr.dataset.key; drawTitles(); drawCrew(); };
+  titlesBody.addEventListener('click', (e) => { if (e.target.closest('a')) return; pick(e.target.closest('tr[data-key]')); });
+  titlesBody.addEventListener('keydown', (e) => { if (e.target.closest('a')) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e.target.closest('tr[data-key]')); } });
+
+  let titlesByKey = new Map();
+  function drawTitles() {
+    const s = dash.data('titles');
+    const count = document.getElementById('title-count');
+    if (failed(s)) { failRow(titlesBody, 8); count.textContent = ''; return; }
+    if (s.status !== 'ok') { titlesBody.replaceChildren(); return; }
+    const all = s.data;
+    titlesByKey = new Map(all.map((t) => [t.key, t]));
+    if (!state.picked) {
+      const next = all.find((t) => t.status === 'Upcoming') || all[0];
+      state.picked = next ? next.key : null;
+    }
+    const q = state.q;
+    const crewBin = state.crew ? (dash.data('crew_size').data || []).find((b) => b.bin === state.crew) : null;
+    const setChip = (id, text) => { const c = document.getElementById(id); c.hidden = !text; c.textContent = text ? text + ' ×' : ''; };
+    setChip('crew-chip', crewBin ? `Crew ${crewBin.bin}` : '');
+    setChip('studio-chip', state.studio);
+    setChip('network-chip', state.network);
+    setChip('release-chip', state.release ? state.release.label : '');
+    const hasCompany = (list, name) => String(list || '').split('; ').map((x) => x.trim()).includes(name);
+    let rows = all.filter((t) => (!state.status || t.status === state.status) && (!state.type || t.media_type === state.type) &&
+      (!crewBin || (t.credits >= crewBin.min && t.credits <= crewBin.max)) &&
+      (!state.studio || hasCompany(t.studios, state.studio)) &&
+      (!state.network || hasCompany(t.networks, state.network)) &&
+      (!state.release || (t.release_date >= state.release.start && t.release_date < state.release.end)) &&
+      (!q || [t.title, t.director, t.exec_producers, t.studios, t.networks].join(' ').toLowerCase().includes(q)));
+    const k = state.sort, dir = state.dir;
+    const val = (t) => (k === 'release_date' ? (t.release_date || '9999') : String(t[k] || '￿'));
+    rows = rows.slice().sort((a, b) => (k === 'credits' ? (a[k] - b[k]) : val(a).localeCompare(val(b))) * dir || (a.release_date || '9999').localeCompare(b.release_date || '9999'));
+    document.querySelectorAll('#titles-table th').forEach((th) => {
+      if (th.dataset.k === k) th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort');
+    });
+    count.textContent = `${fmt(rows.length)} of ${fmt(all.length)}`;
+    const soon = soonStr();
+    titlesBody.replaceChildren(...rows.map((t) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = t.key;
+      tr.tabIndex = 0;
+      if (t.key === state.picked) tr.className = 'is-picked';
+      const td = (text, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = text; return c; };
+      const tt = document.createElement('td'); tt.className = 't';
+      tt.append(link(tmdbTitle(t), t.title, 'uc-link', `${t.title} on TMDB`));
+      const st = document.createElement('td');
+      const pill = document.createElement('span');
+      const isSoon = t.status === 'Upcoming' && t.release_date <= soon;
+      pill.className = 'uc-pill ' + (t.status === 'Upcoming' ? (isSoon ? 'soon' : 'up') : t.status === 'Released' ? 'out' : 'tbd');
+      pill.textContent = t.status;
+      st.appendChild(pill);
+      tr.append(tt, td(fmtDate(t.release_date)), st, namesCell(t.director),
+        namesCell(t.exec_producers, 'hide-narrow'), td(t.studios || '—', 'hide-narrow'), td(t.networks || '—', 'hide-narrow'), td(fmt(t.credits), 'num'));
+      return tr;
+    }));
+  }
+
+  // Crew panel
+  const deptOrder = ['Directing', 'Writing', 'Production', 'Camera', 'Editing'];
+  function drawCrew() {
+    const tb = document.querySelector('#crew-table tbody');
+    const title = document.getElementById('crew-title');
+    const meta = document.getElementById('crew-meta');
+    const links = document.getElementById('crew-links');
+    const s = dash.data('all_credits');
+    if (failed(s)) { failRow(tb, 3); title.textContent = ''; links.replaceChildren(); return; }
+    if (s.status !== 'ok' || !state.picked) { tb.replaceChildren(); return; }
+    const rows = s.data.filter((r) => r.media_type + '-' + r.tmdb_id === state.picked);
+    if (!rows.length) { tb.replaceChildren(); title.textContent = '—'; meta.textContent = ''; links.replaceChildren(); return; }
+    const t = rows[0];
+    title.textContent = t.title;
+    meta.textContent = `${t.media_type === 'tv' ? 'Series' : 'Film'} · ${fmtDate(t.release_date)} · ${fmt(rows.length)} credits`;
+    links.replaceChildren(link(tmdbTitle(t), 'TMDB page ↗', 'uc-ext'), link(imdbTitle(t.title), 'Search IMDb ↗', 'uc-ext'));
+    const rank = (d) => { const i = deptOrder.indexOf(d); return i < 0 ? 99 : i; };
+    const sorted = rows.slice().sort((a, b) => rank(a.department) - rank(b.department) || a.role.localeCompare(b.role) || a.person_name.localeCompare(b.person_name));
+    tb.replaceChildren(...sorted.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = [r.media_type, r.tmdb_id, r.person_name, r.role].map((v) => encodeURIComponent(String(v))).join(',');
+      const a = document.createElement('td'); a.append(link(tmdbPerson(r.person_name), r.person_name, 'uc-link', `Find ${r.person_name} on TMDB`));
+      const b = document.createElement('td'); b.textContent = r.role;
+      const c = document.createElement('td'); c.append(link(imdbPerson(r.person_name), 'IMDb ↗', 'uc-ext', `Find ${r.person_name} on IMDb`));
+      tr.append(a, b, c);
+      return tr;
+    }));
+  }
+
+  // TODO(Paul): add a "Model: likely big productions" card.
+  //   1. In the HTML above, copy the "Crew size" card (id="crew-size") and give it id="predictions".
+  //   2. Read the rows with: const preds = dash.data('predictions').data;
+  //      (fields: media_type, tmdb_id, title, labelled, big_production, p_big_production)
+  //   3. Draw the top 15 by p_big_production as a horizontal bar chart -- drawCompanies() is a good
+  //      pattern to copy -- or a histogram of p_big_production like drawCrewSize().
+  //   4. Call your drawPredictions() below, rebuild with scripts/build_dashboard.py, and open index.html.
+  dash.onData(() => {
+    drawSummary();
+    drawReleases();
+    drawCrewSize();
+    drawCompanies();
+    drawRepeat();
+    drawTitles();
+    drawCrew();
+  });
+
+  const named = document.getElementById(location.hash.slice(1));
+  if (named) named.scrollIntoView();
+})();
+</script>
+
+<footer class="foot">
+  <span>Snapshot of TMDB exports, built October 23, 2026 (100 titles). Titles released more than 14 days before the day you open this page are hidden.</span>
+  <span>This product uses the TMDB API but is not endorsed or certified by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>.</span>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "n_titles_total": 1586,
+  "n_titles_labelled": 1241,
+  "positive_rate": 0.1095890410958904,
+  "test_roc_auc": 0.882990019112338,
+  "test_pr_auc": 0.6157067785015432,
+  "test_f1": 0.5510204081632653,
+  "test_precision": 0.421875,
+  "test_recall": 0.7941176470588235,
+  "test_accuracy": 0.8585209003215434,
+  "baseline_test_accuracy": 0.8906752411575563,
+  "baseline_test_pr_auc": 0.10932475884244373,
+  "cv_roc_auc_mean": 0.8657856304915128,
+  "cv_roc_auc_std": 0.054687310968328365
+}

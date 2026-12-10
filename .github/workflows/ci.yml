@@ -47,3 +47,7 @@ jobs:
             reports/
             data/processed/predictions.csv
             dashboard/index.html
+      - name: Build and run the Docker image
+        run: |
+          docker build -t upcoming-titles-ai .
+          docker run --rm upcoming-titles-ai

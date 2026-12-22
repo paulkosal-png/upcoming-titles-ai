@@ -39,7 +39,7 @@ flowchart LR
 | Features | pandas |
 | Model | scikit-learn (RandomForest, LogisticRegression), stratified CV |
 | Experiment tracking | MLflow (params, metrics, feature importance, model artifact) |
-| Reproducibility | DVC pipeline (`dvc.yaml`, `params.yaml`, `dvc.lock`) |
+| Reproducibility | DVC pipeline (`dvc.yaml`, `params.yaml`) |
 | LLM | Any OpenAI-compatible chat API (OpenAI, Ollama, Groq, ...), with a JSONL cache and a no-key fallback |
 | Packaging and CI/CD | Docker, GitHub Actions (lint, tests, pipeline on sample data, Docker image build and run, weekly scheduled scrape) |
 | Front end | HTML/CSS/JS + D3.js v7, single static file (Netlify / GitHub Pages) |
@@ -90,6 +90,7 @@ set -a; source .env; set +a
 python -m src.scraper.tmdb_upcoming_credits --check
 python -m src.scraper.tmdb_upcoming_credits --start-date 2026-11-01 --end-date 2027-06-30 \
     --max-pages 20 --output data/raw/upcoming_2026-11_2027-06.csv
+dvc init                           # first time only
 dvc repro                          # features -> train, only re-runs what changed
 ```
 
@@ -167,4 +168,4 @@ The most useful features were the number of people credited, the number of execu
 
 ## Data and TMDB terms
 
-This product uses the TMDB API but is not endorsed or certified by TMDB. Only a small 100-title sample is committed. The full exports stay local, and the weekly workflow keeps its output as a private build artifact. Check [TMDB's API terms](https://www.themoviedb.org/api-terms-of-use) before publishing or reusing data, especially for commercial use.
+This product uses the TMDB API but is not endorsed or certified by TMDB. Only a small 100-title sample is committed. The full exports stay local. The weekly workflow uploads only metrics and feature importance, and its scraped data is discarded when the run ends. Check [TMDB's API terms](https://www.themoviedb.org/api-terms-of-use) before publishing or reusing data, especially for commercial use.

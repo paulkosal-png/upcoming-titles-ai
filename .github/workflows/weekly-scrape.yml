@@ -42,13 +42,11 @@ jobs:
           python -m src.features.build_features --input-dir data/raw
           python -m src.models.train
 
-      # Data stays a private workflow artifact (kept 30 days) rather than being
-      # committed: TMDB's terms don't allow redistributing their data publicly.
+      # Upload only aggregate metrics and feature importance. Artifacts on a public
+      # repo can be downloaded by any signed-in GitHub user, and TMDB's terms don't
+      # allow redistributing their data, so data/ is discarded with the runner.
       - uses: actions/upload-artifact@v4
         with:
           name: weekly-${{ github.run_number }}
           retention-days: 30
-          path: |
-            data/raw/
-            data/processed/
-            reports/
+          path: reports/

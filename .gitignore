@@ -30,7 +30,7 @@ mlflow.db
 models/*
 !models/.gitkeep
 
-# DVC local state (dvc.yaml and dvc.lock ARE committed)
+# DVC local state
 /.dvc/cache
 /.dvc/tmp
 

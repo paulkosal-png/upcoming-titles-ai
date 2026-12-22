@@ -53,7 +53,7 @@ window.dash = (() => {
   const raw = JSON.parse(document.getElementById('uc-data').textContent);
   const calcs = [];
   // build_dashboard.py puts every credit row in `upcoming_releases` (current CSV layout) and leaves the
-  // other historic inputs empty. `predictions` holds the model's P(big production) per title -- see WEEKEND_PLAN.md.
+  // other historic inputs empty. `predictions` holds the model's P(big production) per title.
   const results = { credits: raw.credits || [], releases: raw.releases || [], upcoming_releases: raw.upcoming_releases || [], releases_nov_jun: raw.releases_nov_jun || [], releases_2027_quarterly: raw.releases_2027_quarterly || [], predictions: raw.predictions || [] };
   let computed = false;
   const listeners = [];

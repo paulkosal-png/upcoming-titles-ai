@@ -41,7 +41,7 @@ flowchart LR
 | Experiment tracking | MLflow (params, metrics, feature importance, model artifact) |
 | Reproducibility | DVC pipeline (`dvc.yaml`, `params.yaml`, `dvc.lock`) |
 | LLM | Any OpenAI-compatible chat API (OpenAI, Ollama, Groq, ...), with a JSONL cache and a no-key fallback |
-| Packaging and CI/CD | Docker, GitHub Actions (lint, tests, pipeline on sample data, weekly scheduled scrape) |
+| Packaging and CI/CD | Docker, GitHub Actions (lint, tests, pipeline on sample data, Docker image build and run, weekly scheduled scrape) |
 | Front end | HTML/CSS/JS + D3.js v7, single static file (Netlify / GitHub Pages) |
 
 ## Repository layout
@@ -142,6 +142,14 @@ The most useful features were the number of people credited, the number of execu
 **Sanity check:** among the 345 titles the model never saw labels for, its top picks include *Clayface*, *Scary Movie*, *Resident Evil* and *The Social Reckoning*, all real major-studio releases.
 
 **Caveats:** small data (137 positives), a proxy label, and crew completeness on TMDB tracks popularity, so "lots of credits" partly means "well-documented." The "known director" and repeat-people features are computed across the whole dataset, so they include a little information from the test set.
+
+## What I learned
+
+- **Leakage is easy to miss.** The label comes from studio and network names, so studio counts would hand the model part of the answer. Leaving them out keeps the score honest, even though adding them back raises CV ROC-AUC from about 0.87 to 0.90.
+- **Pick the metric that fits the data.** Only about 11% of labelled titles are big productions, so a model that always says "not big" gets 0.89 accuracy. PR-AUC (0.62 against a 0.11 baseline) shows the ranking skill that accuracy hides.
+- **Keep licensed data out of Git.** TMDB's terms rule out publishing the full exports, so the repo carries a 100-title sample and the full exports never leave my machine or the CI runner.
+- **Work in branches and pull requests.** Every change after the first commit went through a branch, a pull request, and a green CI run before merging into main.
+- **CI can prove more than tests.** GitHub's Linux runners build the Docker image and run the pipeline inside it on every pull request and every push to main, so the container is checked even without Docker on my own PC.
 
 ## Dashboard
 

@@ -51,6 +51,7 @@ src/scraper/tmdb_upcoming_credits.py   TMDB -> CSV (one row per person-role)
 src/features/build_features.py         CSVs -> one feature row per title
 src/models/labels.py                   the "big production" proxy label
 src/models/train.py                    train + evaluate + log to MLflow
+src/monitoring/drift.py                compares new data with reports/reference_stats.json (PSI)
 src/llm/classify_titles.py             optional LLM category tagging
 scripts/make_sample.py                 builds data/sample/ from your full exports
 scripts/build_dashboard.py             injects data into dashboard/template.html
@@ -92,6 +93,18 @@ python -m src.scraper.tmdb_upcoming_credits --start-date 2026-11-01 --end-date 2
     --max-pages 20 --output data/raw/upcoming_2026-11_2027-06.csv
 dvc init                           # first time only
 dvc repro                          # features -> train, only re-runs what changed
+```
+
+### Drift check
+
+```bash
+python -m src.monitoring.drift     # compares title_features.csv with reports/reference_stats.json
+```
+
+This writes `reports/drift_report.json` with a Population Stability Index (PSI) per feature and a retrain recommendation. Thresholds are under `monitoring:` in `params.yaml`. The committed reference holds only aggregate numbers and was built from the 100-title sample (`"source": "sample"`). Pass `--predictions` to a check only when the same model scored both sets, because a retrained model shifts the scores by itself. To rebuild the reference from your full exports, run this after `dvc repro`:
+
+```bash
+python -m src.monitoring.drift --build-reference --source full --predictions data/processed/predictions.csv
 ```
 
 ### Docker

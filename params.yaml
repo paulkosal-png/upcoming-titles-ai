@@ -26,3 +26,12 @@ train:
     - is_tv
     - has_release_date
     - release_month
+
+# Thresholds read by src/monitoring/drift.py.
+monitoring:
+  psi_warn: 0.10               # report the feature, but don't act on it
+  psi_alert: 0.20              # count the feature as drifted
+  prediction_psi_alert: 0.20   # drift in p_big_production alone triggers a retrain
+  max_drifted_features: 2      # this many drifted features (or more) trigger a retrain
+  min_pr_auc: 0.55             # checked only when a metrics JSON is passed
+  n_bins: 5                    # quantile bins per feature; used when building the reference

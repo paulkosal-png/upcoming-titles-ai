@@ -39,3 +39,6 @@ models/*
 Thumbs.db
 .idea/
 .vscode/
+
+# Written by every drift check
+reports/drift_report.json
